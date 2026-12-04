@@ -41,7 +41,6 @@ class InvoiceScreen extends StatelessWidget {
         // Wait for data
         final invoice = controller.invoiceData.value?.data;
 
-        // Agar data nahi hai toh loading show karo
         if (invoice == null) {
           return const Center(
             child: CircularProgressIndicator(),

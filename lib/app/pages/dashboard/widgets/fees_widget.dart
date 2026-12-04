@@ -506,7 +506,6 @@ class _ExpandableFeesListState extends State<ExpandableFeesList> {
       ),
     );
 
-    // ✅ Payment successful → fees refresh (status update hoga)
     if (result != null && result['success'] == true) {
       await controller.refreshFeesAfterPayment(invoiceId: invoice.id);
 
@@ -568,12 +567,10 @@ class _ExpandableFeesListState extends State<ExpandableFeesList> {
           final totalPaidAmount = invoice.paidAmount ?? 0;
           final totalPendingAmount = invoice.pendingAmount ?? 0;
 
-          // ✅ Invoice paid hai ya nahi
           final invoiceStatus = (invoice.status ?? '').toUpperCase();
           final isInvoicePaid =
               invoiceStatus == 'PAID' || totalPendingAmount <= 0;
 
-          // ✅ Status color (PAID=green, PARTIAL=orange, PENDING=red, UPCOMING=blue)
           final statusColor = getStatusColor(invoice.status ?? 'UPCOMING');
 
           return Column(
@@ -623,7 +620,6 @@ class _ExpandableFeesListState extends State<ExpandableFeesList> {
                                 ),
                                 const SizedBox(width: 8),
 
-                                // ✅ Status tag — color status ke hisaab se
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 4),
@@ -738,10 +734,6 @@ class _ExpandableFeesListState extends State<ExpandableFeesList> {
                           ),
                           const SizedBox(height: 10),
 
-                          // =============================================
-                          // ✅ UPDATED — Paid badge FULL WIDTH (double.infinity)
-                          //    Left/right space kam, button jaisa size
-                          // =============================================
                           Padding(
                             padding:
                             const EdgeInsets.symmetric(horizontal: 16),

@@ -74,7 +74,6 @@ class _StudentFeeListScreenState extends State<StudentFeeListScreen> {
                       return const Center(child: CircularProgressIndicator());
                     }
 
-                    // ✅ FIXED: Filter hata diya — saare students dikhenge
                     final students = controller.filteredStudents;
                     final summary = controller.summary;
 
@@ -426,7 +425,6 @@ class _StudentFeeListScreenState extends State<StudentFeeListScreen> {
           ),
           const SizedBox(height: 8),
           Divider(color: Colors.grey.shade200, height: 1, thickness: 1),
-          // ✅ PAID ke alawa sab ke liye Pending Amount dikhega
           if (status.toUpperCase() != 'PAID') ...[
             const SizedBox(height: 4),
             Row(

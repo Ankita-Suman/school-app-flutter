@@ -71,7 +71,6 @@ class ConnectHelper {
       'password': password,
       'branch_code': branchCode,
     };
-    debugPrint("Login responsedata---: $data");
     var res = await apiWrapper.makeRequest(DataConstants.login, Request.post,
         data, isLoading, {'Content-type': 'Application/json'});
     return res;
@@ -817,10 +816,8 @@ class ConnectHelper {
       'Content-type': 'Application/json',
     };
 
-    // ✅ 1. URL change kiya (school-info -> verify-code, aur query param hataya)
     String url = '${DataConstants.getProfile}/branch/verify-code';
 
-    // ✅ 2. POST body create ki (branch_code ko JSON me bhejne ke liye)
     var data = {
       'branch_code': branchCode,
     };
@@ -828,7 +825,6 @@ class ConnectHelper {
     debugPrint("🔍 Verify Branch Code URL: $url");
     debugPrint("📦 Verify Branch Code Body: $data");
 
-    // ✅ 3. Body (data) ko null ki jagah pass kiya
     var res = await apiWrapper.makeRequest(
       url,
       Request.post,

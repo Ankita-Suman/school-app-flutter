@@ -108,8 +108,8 @@ class DashboardHomeScreen extends StatelessWidget {
                         Stack(
                           children: [
                             Container(
-                              width: 55,
-                              height: 55,
+                              width: 70,
+                              height: 70,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
@@ -148,11 +148,15 @@ class DashboardHomeScreen extends StatelessWidget {
                                   controller.profileData.value?.personal
                                       .name ??
                                       'Olivier Thomas',
-                                  style: Styles.whiteBold,
+                                  style: Styles.whiteBold14600,
                                 )),
                                 Obx(() => Text(
                                   'Class ${controller.profileData.value?.personal.classInfo.name ?? '1'} – ${controller.profileData.value?.personal.section.name ?? 'A'}',
                                   style: Styles.whiteW400011,
+                                )),
+                                Obx(() => Text(
+                                  'Reg ID: ${controller.profileData.value?.personal.registrationNumber ?? '-'}',
+                                  style: Styles.whiteW400011.copyWith(fontSize: 10),
                                 )),
                               ],
                             ),
@@ -231,8 +235,8 @@ class DashboardHomeScreen extends StatelessWidget {
       return ClipOval(
         child: Image.network(
           finalUrl,
-          width: 55,
-          height: 55,
+          width: 70,
+          height: 70,
           fit: BoxFit.cover,
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) return child;
@@ -304,8 +308,6 @@ class DashboardHomeScreen extends StatelessWidget {
   }
 }
 
-// ============================================================
-// ✅ FAST IMAGE PRELOADER
 // ============================================================
 class _ImagePreloader extends StatefulWidget {
   final String imageUrl;
@@ -567,8 +569,6 @@ class AnnouncementsTabs extends StatelessWidget {
                                 controller.eventsData.value?.data?.events ?? [];
                             hasData = events.isNotEmpty;
                           }
-
-                          // ✅ Data nahi hai to button hide karo
                           if (!hasData) {
                             return const SizedBox.shrink();
                           }

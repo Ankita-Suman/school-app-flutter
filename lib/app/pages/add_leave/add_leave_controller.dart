@@ -249,15 +249,15 @@ class AddLeaveController extends GetxController {
   void submitLeave(BuildContext context) {
     if (!isFormValid.value) {
       if (applyDate.value.isEmpty) {
-        _showErrorSnackbar('Please select Apply Date');
+        showErrorSnack('Please select Apply Date');
       } else if (fromDate.value.isEmpty) {
-        _showErrorSnackbar('Please select From Date');
+        showErrorSnack('Please select From Date');
       } else if (toDate.value.isEmpty) {
-        _showErrorSnackbar('Please select To Date');
+        showErrorSnack('Please select To Date');
       } else if (reasonController.text.isEmpty) {
-        _showErrorSnackbar('Please enter reason for leave');
+        showErrorSnack('Please enter reason for leave');
       } else if (selectedFileName.value.isEmpty) {
-        _showErrorSnackbar('Please upload a file');
+        showErrorSnack('Please upload a file');
       }
       return;
     }
@@ -281,7 +281,6 @@ class AddLeaveController extends GetxController {
       // ✅ Navigate back FIRST
       Navigator.pop(context);
 
-      // ✅ Then show success snackbar
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Get.snackbar(
           'Success',
@@ -295,7 +294,7 @@ class AddLeaveController extends GetxController {
     });
   }
 
-  void _showErrorSnackbar(String message) {
+  void showErrorSnack(String message) {
     Get.snackbar(
       'Error',
       message,

@@ -32,11 +32,6 @@ class MyChildrenListController extends GetxController {
       debugPrint("❌ Error getting route arguments: $e");
     }
   }
-
-  // ================================================================
-  // ✅ LOAD CHILDREN FROM LOGIN RESPONSE
-  // FIX: children 'data.user.children' mein hai, 'data.children' mein nahi
-  // ================================================================
   Future<void> _loadChildrenFromStorage() async {
     try {
       isLoading.value = true;
@@ -56,7 +51,6 @@ class MyChildrenListController extends GetxController {
       final Map<String, dynamic> jsonMap = json.decode(jsonString);
       final data = jsonMap['data'] ?? jsonMap;
 
-      // ✅ FIX: 'children' user ke ANDAR hai
       final user = data['user'] ?? data;
       final childrenRaw = user['children'];
 
@@ -154,7 +148,6 @@ class ChildData {
 
     return ChildData(
       id: json['id']?.toString() ?? '',
-      // ✅ FIX: 'full_name' pehle try karo, phir 'name'
       name: json['full_name']?.toString()
           ?? json['name']?.toString()
           ?? '',

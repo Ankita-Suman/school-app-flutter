@@ -26,9 +26,6 @@ class FeesDetailsScreen extends StatelessWidget {
     });
   }
 
-  // ============================================================
-  // Main content
-  // ============================================================
   Widget _buildMainContent(
       BuildContext context, FeesDetailsController controller) {
     return Scaffold(
@@ -278,9 +275,6 @@ class FeesDetailsScreen extends StatelessWidget {
   }
 }
 
-// ============================================================
-// ExpandableFeesList — unchanged
-// ============================================================
 class ExpandableFeesList extends StatefulWidget {
   const ExpandableFeesList({super.key});
 

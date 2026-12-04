@@ -78,7 +78,6 @@ class VerifyBranchCodeScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // 🔼 Top Spacing Increased (Card ko lamba karne ke liye)
                           SizedBox(height: screenHeight * 0.05),
 
                           // ✅ 2 Lines Message
@@ -138,7 +137,7 @@ class VerifyBranchCodeScreen extends StatelessWidget {
         children: [
           Text('BRANCH CODE',
               style: Styles.darkGryW700.copyWith(fontSize: 13)),
-          SizedBox(height: screenHeight * 0.012), // Thoda spacing badhaya
+          SizedBox(height: screenHeight * 0.012),
           Container(
             decoration: BoxDecoration(
               color: controller.isBranchCodeFocused.value
@@ -184,7 +183,7 @@ class VerifyBranchCodeScreen extends StatelessWidget {
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
                     horizontal: screenWidth * 0.04,
-                    vertical: screenHeight * 0.022), // Height thodi badhayi
+                    vertical: screenHeight * 0.022),
                 prefixIcon: Icon(
                   Icons.lock,
                   size: screenWidth * 0.05,
@@ -245,7 +244,7 @@ class VerifyBranchCodeScreen extends StatelessWidget {
         opacity: isEnabled || controller.isBranchVerified.value ? 1.0 : 0.5,
         child: SizedBox(
           width: double.infinity,
-          height: 50, // Button ki height fix kar di taaki touch easy ho
+          height: 50,
           child: GradientButton(
             onPressed: controller.isBranchVerified.value
                 ? () {}

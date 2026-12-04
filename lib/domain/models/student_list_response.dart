@@ -74,7 +74,6 @@ class StudentListData {
 
   int get studentCount => students?.length ?? 0;
 
-  // total_student_count backend se nahi aata, isliye list length use karein
   int get totalStudentCount => students?.length ?? 0;
 
   List<StudentInfi> sortedByRollNumber() {

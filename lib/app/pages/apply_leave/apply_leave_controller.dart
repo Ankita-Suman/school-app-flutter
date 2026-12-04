@@ -102,7 +102,6 @@ class ApplyLeaveController extends GetxController {
       var deviceRepo = Get.find<DeviceRepository>();
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
-      // ✅ नया जोड़ा गया: SharedPreferences से studentId निकालें
       var studentId = await deviceRepo.getSecuredValue(DeviceConstants.studentId);
 
       if (token.isEmpty || branchId.isEmpty || studentId.isEmpty) {
@@ -118,19 +117,6 @@ class ApplyLeaveController extends GetxController {
         apiLeaveType = 'SICK';
       }
 
-      // ✅ LOGS
-      debugPrint("════════════════════════════════════════════════");
-      debugPrint("🚀 STUDENT APPLY LEAVE API HIT 🚀");
-      debugPrint("🔑 Token: $token");
-      debugPrint("🏢 Branch ID: $branchId");
-      debugPrint("🧑‍🎓 Student ID: $studentId"); // ✅ यहाँ Student ID दिखेगी
-      debugPrint("📄 Leave Type (Sent to API): $apiLeaveType");
-      debugPrint("📅 From Date: $fromDate");
-      debugPrint("📅 To Date: $toDate");
-      debugPrint("📝 Reason: $reason");
-      debugPrint("════════════════════════════════════════════════");
-
-      // ⚠️ ध्यान दें: आपको अपने ApplyLeavePresenter में studentId पास करने के लिए उसका सिग्नेचर अपडेट करना होगा
       var res = await applyLeavePresenter.submitLeaveApplication(
         isLoading: false,
         token: token,
@@ -142,10 +128,6 @@ class ApplyLeaveController extends GetxController {
         reason: reason,
         attachment: selectedFile.value,
       );
-
-      debugPrint("✅ STATUS: ${res?.status}");
-      debugPrint("✅ MESSAGE: ${res?.message}");
-
       if (res != null && res.status == true) {
         Get.snackbar('Success', 'Leave application submitted successfully!',
             snackPosition: SnackPosition.TOP,
@@ -161,7 +143,6 @@ class ApplyLeaveController extends GetxController {
             colorText: Colors.white);
       }
     } catch (e) {
-      debugPrint("❌ APPLY LEAVE API ERROR: $e");
       Get.snackbar('Error', 'Something went wrong. Please try again.',
           snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,

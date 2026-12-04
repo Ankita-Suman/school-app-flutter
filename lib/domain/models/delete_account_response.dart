@@ -10,7 +10,6 @@ class DeleteAccountResponse {
   DeleteAccountResponse({this.status, this.message, this.data});
 
   factory DeleteAccountResponse.fromJson(Map<String, dynamic> json) {
-    // ✅ status बool, int, string, null — सब handle
     bool? parsedStatus;
     final rawStatus = json['status'];
     if (rawStatus is bool) {

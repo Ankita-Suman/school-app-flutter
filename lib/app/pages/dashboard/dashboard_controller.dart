@@ -63,14 +63,16 @@ class DashboardController extends GetxController {
   Future<void> _initStudentId() async {
     try {
       var deviceRepo = Get.find<DeviceRepository>();
-      String storedId = await deviceRepo.getSecuredValue(DeviceConstants.studentId);
+      String storedId =
+          await deviceRepo.getSecuredValue(DeviceConstants.studentId);
 
       if (storedId.isNotEmpty && storedId != 'null') {
         currentStudentId.value = storedId;
         return;
       }
 
-      String jsonString = await deviceRepo.getSecuredValue(DeviceConstants.loginResponse);
+      String jsonString =
+          await deviceRepo.getSecuredValue(DeviceConstants.loginResponse);
       if (jsonString.isEmpty) return;
 
       final Map<String, dynamic> jsonMap = jsonDecode(jsonString);
@@ -89,7 +91,8 @@ class DashboardController extends GetxController {
         final firstChildId = children.first['id']?.toString() ?? '';
         if (firstChildId.isNotEmpty) {
           currentStudentId.value = firstChildId;
-          await deviceRepo.saveValueSecurely(DeviceConstants.studentId, firstChildId);
+          await deviceRepo.saveValueSecurely(
+              DeviceConstants.studentId, firstChildId);
         }
       }
     } catch (e) {
@@ -100,7 +103,8 @@ class DashboardController extends GetxController {
   Future<void> _checkChildrenCount() async {
     try {
       var deviceRepo = Get.find<DeviceRepository>();
-      String jsonString = await deviceRepo.getSecuredValue(DeviceConstants.loginResponse);
+      String jsonString =
+          await deviceRepo.getSecuredValue(DeviceConstants.loginResponse);
 
       if (jsonString.isEmpty) {
         hasMultipleChildren.value = false;
@@ -193,10 +197,13 @@ class DashboardController extends GetxController {
         if (res.data is EventsResponseModel) {
           eventsData.value = res.data as EventsResponseModel;
         } else if (res.data is Map<String, dynamic>) {
-          eventsData.value = EventsResponseModel.fromJson(res.data as Map<String, dynamic>);
+          eventsData.value =
+              EventsResponseModel.fromJson(res.data as Map<String, dynamic>);
         } else if (res.data is EventsData) {
           eventsData.value = EventsResponseModel(
-            status: true, message: "Success", data: res.data as EventsData,
+            status: true,
+            message: "Success",
+            data: res.data as EventsData,
           );
         }
       } else {
@@ -251,7 +258,10 @@ class DashboardController extends GetxController {
       }
 
       var res = await dashboardPresenter.getProfileDetailsAPI(
-        isLoading: false, token: token.toString(), branchId: branchId.toString(), studentId: studentId.toString(),
+        isLoading: false,
+        token: token.toString(),
+        branchId: branchId.toString(),
+        studentId: studentId.toString(),
       );
 
       if (res != null && res.status == true) {
@@ -282,16 +292,22 @@ class DashboardController extends GetxController {
       }
 
       var res = await dashboardPresenter.getFeesDetailsAPI(
-        isLoading: false, token: token.toString(), branchId: branchId.toString(), studentId: studentId.toString(),
+        isLoading: false,
+        token: token.toString(),
+        branchId: branchId.toString(),
+        studentId: studentId.toString(),
       );
 
       if (res != null && res.status == true && res.data != null) {
         if (res.data is FeeData) {
           feeData.value = FeeResponseModel(
-            status: true, message: "Success", data: res.data as FeeData,
+            status: true,
+            message: "Success",
+            data: res.data as FeeData,
           );
         } else if (res.data is Map<String, dynamic>) {
-          feeData.value = FeeResponseModel.fromJson(res.data as Map<String, dynamic>);
+          feeData.value =
+              FeeResponseModel.fromJson(res.data as Map<String, dynamic>);
         } else if (res.data is FeeResponseModel) {
           feeData.value = res.data as FeeResponseModel;
         }
@@ -350,13 +366,20 @@ class DashboardController extends GetxController {
 
       if (token.isEmpty || branchId.isEmpty || studentId.isEmpty) {
         Get.snackbar('Error', 'Authentication failed. Please login again.',
-            snackPosition: SnackPosition.TOP, backgroundColor: Colors.red, colorText: Colors.white);
+            snackPosition: SnackPosition.TOP,
+            backgroundColor: Colors.red,
+            colorText: Colors.white);
         return null;
       }
 
       final res = await dashboardPresenter.createPaymentOrder(
-        isLoading: false, token: token, branchId: branchId, studentId: studentId,
-        invoiceIds: [invoiceId], amount: amount, sessionId: sessionId,
+        isLoading: false,
+        token: token,
+        branchId: branchId,
+        studentId: studentId,
+        invoiceIds: [invoiceId],
+        amount: amount,
+        sessionId: sessionId,
       );
 
       return res;
@@ -385,17 +408,23 @@ class DashboardController extends GetxController {
       }
 
       var res = await dashboardPresenter.getAllEvents(
-        isLoading: false, token: token.toString(), branchId: branchId.toString(), studentId: studentId.toString(),
+        isLoading: false,
+        token: token.toString(),
+        branchId: branchId.toString(),
+        studentId: studentId.toString(),
       );
 
       if (res != null && res.status == true && res.data != null) {
         if (res.data is EventsResponseModel) {
           eventsData.value = res.data as EventsResponseModel;
         } else if (res.data is Map<String, dynamic>) {
-          eventsData.value = EventsResponseModel.fromJson(res.data as Map<String, dynamic>);
+          eventsData.value =
+              EventsResponseModel.fromJson(res.data as Map<String, dynamic>);
         } else if (res.data is EventsData) {
           eventsData.value = EventsResponseModel(
-            status: true, message: "Success", data: res.data as EventsData,
+            status: true,
+            message: "Success",
+            data: res.data as EventsData,
           );
         }
       } else {
@@ -424,7 +453,10 @@ class DashboardController extends GetxController {
       }
 
       var res = await dashboardPresenter.getStudentNoticesAPI(
-        isLoading: false, token: token.toString(), branchId: branchId.toString(), studentId: studentId.toString(),
+        isLoading: false,
+        token: token.toString(),
+        branchId: branchId.toString(),
+        studentId: studentId.toString(),
       );
 
       if (res != null) {
@@ -453,7 +485,9 @@ class DashboardController extends GetxController {
         }
       }
 
-      if (noticeResponse != null && noticeResponse.status == true && noticeResponse.data != null) {
+      if (noticeResponse != null &&
+          noticeResponse.status == true &&
+          noticeResponse.data != null) {
         for (var notice in noticeResponse.data!) {
           DateTime parsedDate;
           try {
@@ -478,16 +512,19 @@ class DashboardController extends GetxController {
     }
 
     if (mappedAnnouncements.isNotEmpty) {
-      mappedAnnouncements.sort((a, b) => b.announcementDate.compareTo(a.announcementDate));
-      announcementData.value = AnnouncementResponse(status: true, message: "Success", data: mappedAnnouncements);
+      mappedAnnouncements
+          .sort((a, b) => b.announcementDate.compareTo(a.announcementDate));
+      announcementData.value = AnnouncementResponse(
+          status: true, message: "Success", data: mappedAnnouncements);
     } else {
-      announcementData.value = AnnouncementResponse(status: true, message: "No data", data: []);
+      announcementData.value =
+          AnnouncementResponse(status: true, message: "No data", data: []);
     }
   }
 
   void changeNavIndex(int index) {
     if (index == 1) {
-      showComingSoonSnackbar();
+      showComingSoonSnack();
       return;
     }
     if (index == 0) {
@@ -527,10 +564,15 @@ class DashboardController extends GetxController {
     await loadHomeData();
   }
 
-  void showComingSoonSnackbar() {
-    Get.snackbar('Coming Soon', 'This feature will be available in the upcoming release.',
-        snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.orange, colorText: Colors.white,
-        duration: const Duration(seconds: 2), margin: const EdgeInsets.all(10), borderRadius: 10,
+  void showComingSoonSnack() {
+    Get.snackbar('Coming Soon',
+        'This feature will be available in the upcoming release.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.orange,
+        colorText: Colors.white,
+        duration: const Duration(seconds: 2),
+        margin: const EdgeInsets.all(10),
+        borderRadius: 10,
         icon: const Icon(Icons.info_outline, color: Colors.white));
   }
 
@@ -544,7 +586,8 @@ class DashboardController extends GetxController {
     try {
       Utility.showLoader();
       try {
-        var res = await dashboardPresenter.logoutAPI(isLoading: isLoading, token: token);
+        var res = await dashboardPresenter.logoutAPI(
+            isLoading: isLoading, token: token);
       } catch (apiError) {
         debugPrint("Logout API error: $apiError");
       }
@@ -584,7 +627,8 @@ class DashboardController extends GetxController {
     }
   }
 
-  double get totalDueAmount => (feeData.value?.data?.cards?.totalDue ?? 0).toDouble();
+  double get totalDueAmount =>
+      (feeData.value?.data?.cards?.totalDue ?? 0).toDouble();
 
   int get pendingInvoiceCount {
     final invoices = feeData.value?.data?.invoices ?? [];

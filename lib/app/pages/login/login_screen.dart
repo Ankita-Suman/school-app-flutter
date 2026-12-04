@@ -18,6 +18,10 @@ class LoginScreen extends StatelessWidget {
     final LoginController controller =
     Get.put(LoginController(Get.find()), permanent: true);
 
+    // ✅ Dynamic card height — screen ke hisaab se adjust hoga
+    // Chhoti screen (< 700) → 62% | Badi screen (>= 700) → 55%
+    final double cardHeightPercent = screenHeight < 700 ? 0.62 : 0.55;
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: GestureDetector(
@@ -40,23 +44,23 @@ class LoginScreen extends StatelessWidget {
               child: Obx(() {
                 final logoUrl = controller.savedLogoUrl.value;
                 final info = controller.branchInfoData.value;
-               // final schoolName = info?.data?.schoolName ?? '';
                 final branchName = info?.data?.branchName ?? '';
 
                 return _SchoolHeader(
                   key: ValueKey('$logoUrl|$branchName'),
                   logoUrl: logoUrl,
-                //  schoolName: schoolName,
                   branchName: branchName,
                 );
               }),
             ),
 
-            // ========== BOTTOM CARD: LOGIN FORM ==========
+            // ========== BOTTOM CARD: LOGIN FORM (Dynamic Height) ==========
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
                 width: double.infinity,
+                // ✅ Screen height ka percentage — dynamic
+                height: screenHeight * cardHeightPercent,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: const BorderRadius.only(
@@ -84,43 +88,38 @@ class LoginScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: screenHeight * 0.025),
+                          // ✅ Top spacing — dynamic (screen height ke hisaab se)
+                          SizedBox(height: screenHeight * 0.04),
 
                           // Welcome text
+                          Text('Welcome Back 👋',
+                              style: Styles.darkBlcW70020),
                           Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: Text('Welcome Back 👋',
-                                style: Styles.darkBlcW70020),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
+                            padding: const EdgeInsets.only(top: 5),
                             child: Text(
                                 'Sign in to continue your learning journey',
                                 style: Styles.darkGry400),
                           ),
-                          SizedBox(height: screenHeight * 0.02),
-
-                          const TabBarWidget(),
-                          SizedBox(height: screenHeight * 0.02),
+                          SizedBox(height: screenHeight * 0.025),
 
                           // Username / Email field
                           _buildEmailField(
                               controller, screenWidth, screenHeight),
-                          SizedBox(height: screenHeight * 0.015),
+                          SizedBox(height: screenHeight * 0.018),
 
                           // Password field
                           _buildPasswordField(
                               controller, screenWidth, screenHeight),
-                          SizedBox(height: screenHeight * 0.02),
+                          SizedBox(height: screenHeight * 0.025),
 
                           // Sign in button
                           _buildSignInButton(
                               controller, screenWidth, screenHeight),
-                          SizedBox(height: screenHeight * 0.01),
+                          SizedBox(height: screenHeight * 0.015),
 
                           // Forgot password
                           _buildForgotPasswordButton(controller),
-                          SizedBox(height: screenHeight * 0.04),
+                          SizedBox(height: screenHeight * 0.03),
                         ],
                       ),
                     ),
@@ -276,7 +275,8 @@ class LoginScreen extends StatelessWidget {
                   color: hasError
                       ? Colors.red
                       : (controller.isPasswordFocused.value ||
-                      controller.passwordController?.text.isNotEmpty ==
+                      controller.passwordController?.text
+                          .isNotEmpty ==
                           true)
                       ? Colors.blue.shade700
                       : Colors.grey.shade500,
@@ -319,41 +319,36 @@ class LoginScreen extends StatelessWidget {
   // ============================================================
   Widget _buildSignInButton(
       LoginController controller, double screenWidth, double screenHeight) {
-    return Obx(() => Opacity(
-      opacity: controller.isFormValid.value ? 1.0 : 0.5,
-      child: GradientButton(
-        onPressed: controller.isFormValid.value
-            ? () {
-          FocusScope.of(Get.context!).unfocus();
-          controller.loginWithValidation();
-        }
-            : () {},
-        text: 'Sign In',
-        icon:
-        Icon(Icons.login, size: screenWidth * 0.05, color: Colors.white),
-      ),
-    ));
+    return Obx(() {
+      final isValid = controller.isFormValid.value;
+      return Opacity(
+        opacity: isValid ? 1.0 : 0.5,
+        child: GradientButton(
+          onPressed: isValid
+              ? () {
+            FocusScope.of(Get.context!).unfocus();
+            controller.loginWithValidation();
+          }
+              : () {},
+          text: 'Sign In',
+          icon: Icon(Icons.login, size: screenWidth * 0.05, color: Colors.white),
+        ),
+      );
+    });
   }
 
   // ============================================================
   // ✅ FORGOT PASSWORD
   // ============================================================
   Widget _buildForgotPasswordButton(LoginController controller) {
-    return Obx(() {
-      final bool isParent = controller.selectedTab.value == 1;
-      return Center(
-        child: GestureDetector(
-          onTap: () {
-            if (isParent) {
-              controller.showComingSoonDialog();
-            } else {
-              RouteManagement.goToNewForgotPassword();
-            }
-          },
-          child: Text('Forgot Password?', style: Styles.darkBlueW50012),
-        ),
-      );
-    });
+    return Center(
+      child: GestureDetector(
+        onTap: () {
+          RouteManagement.goToNewForgotPassword();
+        },
+        child: Text('Forgot Password?', style: Styles.darkBlueW50012),
+      ),
+    );
   }
 }
 
@@ -362,13 +357,11 @@ class LoginScreen extends StatelessWidget {
 // ============================================================
 class _SchoolHeader extends StatefulWidget {
   final String logoUrl;
-  //final String schoolName;
   final String branchName;
 
   const _SchoolHeader({
     super.key,
     required this.logoUrl,
-   // required this.schoolName,
     required this.branchName,
   });
 
@@ -387,9 +380,7 @@ class _SchoolHeaderState extends State<_SchoolHeader> {
     });
   }
 
-  /// Image ko cache me preload karo taaki display ke time delay na ho
   Future<void> _preloadLogo() async {
-    // Agar logoUrl empty hai to seedha ready ho jao (asset logo turant load hoga)
     if (widget.logoUrl.isEmpty) {
       if (mounted) setState(() => _imageReady = true);
       return;
@@ -410,11 +401,16 @@ class _SchoolHeaderState extends State<_SchoolHeader> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
 
-    // ✅ Jab tak logo aur data load na ho jaye, loader dikhao
+    // ✅ Logo size bhi dynamic — chhoti screen par chhota, badi par bada
+    final double logoSize = screenWidth < 360
+        ? screenWidth * 0.38
+        : (screenHeight < 700 ? screenWidth * 0.40 : screenWidth * 0.45);
+
     if (!_imageReady) {
       return SizedBox(
-        height: screenWidth * 0.28 + 60,
+        height: logoSize + 70,
         child: const Center(
           child: CircularProgressIndicator(
             color: Colors.white,
@@ -427,19 +423,19 @@ class _SchoolHeaderState extends State<_SchoolHeader> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // ========== LOGO ==========
+        // ========== LOGO (Dynamic Size) ==========
         if (widget.logoUrl.isNotEmpty)
           ClipRRect(
             borderRadius: BorderRadius.circular(20),
             child: Image.network(
               widget.logoUrl,
-              height: screenWidth * 0.28,
-              width: screenWidth * 0.28,
+              height: logoSize,
+              width: logoSize,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Image.asset(
                 AssetConstants.iclogo,
-                height: screenWidth * 0.28,
-                width: screenWidth * 0.28,
+                height: logoSize,
+                width: logoSize,
                 fit: BoxFit.contain,
               ),
             ),
@@ -447,47 +443,31 @@ class _SchoolHeaderState extends State<_SchoolHeader> {
         else
           Image.asset(
             AssetConstants.iclogo,
-            height: screenWidth * 0.28,
-            width: screenWidth * 0.28,
+            height: logoSize,
+            width: logoSize,
             fit: BoxFit.contain,
           ),
 
         const SizedBox(height: 10),
 
-        // ========== SCHOOL NAME ==========
-        // if (widget.schoolName.isNotEmpty)
-        //   Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.08),
-        //     child: Text(
-        //       widget.schoolName,
-        //       textAlign: TextAlign.center,
-        //       style: TextStyle(
-        //         fontSize: 18,
-        //         fontWeight: FontWeight.w700,
-        //         color: Colors.white,
-        //         fontFamily: GoogleFonts.sora().fontFamily,
-        //         shadows: [
-        //           Shadow(
-        //             color: Colors.black.withOpacity(0.25),
-        //             offset: const Offset(0, 1),
-        //             blurRadius: 3,
-        //           ),
-        //         ],
-        //       ),
-        //     ),
-        //   ),
-
         // ========== BRANCH NAME ==========
         if (widget.branchName.isNotEmpty) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             widget.branchName,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: screenHeight < 700 ? 18 : 20,
               fontWeight: FontWeight.w800,
-              color: Colors.white.withOpacity(0.9),
+              color: Colors.white.withOpacity(0.95),
               fontFamily: GoogleFonts.sora().fontFamily,
+              shadows: [
+                Shadow(
+                  color: Colors.black.withOpacity(0.25),
+                  offset: const Offset(0, 1),
+                  blurRadius: 3,
+                ),
+              ],
             ),
           ),
         ],

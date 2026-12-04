@@ -2,7 +2,6 @@ import 'package:school_app/domain/domain.dart';
 
 import '../../../domain/models/branch_verify_response.dart';
 import '../../../domain/models/delete_account_response.dart';
-import '../../../domain/usecases/login_usecases.dart';
 
 class DeleteAccountPresenter {
   DeleteAccountPresenter(this.homeUseCases);

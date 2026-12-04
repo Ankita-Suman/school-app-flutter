@@ -121,29 +121,13 @@ class CreatePasswordController extends GetxController {
         try {
           final Map<String, dynamic> jsonMap = json.decode(jsonString);
           final data = jsonMap['data'] ?? jsonMap;
-
-          // ----------------------------------------------------------------
-          // STEP 2: Token nikalo (multiple key names try karo)
-          // ----------------------------------------------------------------
           token = data['token']?.toString() ?? '';
-
-          // ----------------------------------------------------------------
-          // STEP 3: BranchId nikalo (multiple key names try karo)
-          // ----------------------------------------------------------------
           branchId = data['branch_id']?.toString()
               ?? data['branchId']?.toString()
               ?? '';
-
-          // ----------------------------------------------------------------
-          // STEP 4: BranchCode nikalo
-          // ----------------------------------------------------------------
           branchCode = data['branch_code']?.toString()
               ?? data['branchCode']?.toString()
               ?? '';
-
-          // ----------------------------------------------------------------
-          // STEP 5: User data nikalo
-          // ----------------------------------------------------------------
           final user = data['user'];
           if (user != null) {
             username = user['username']?.toString() ?? '';
@@ -153,19 +137,11 @@ class CreatePasswordController extends GetxController {
                 ?? '';
           }
 
-          debugPrint("🔑 Token: $token");
-          debugPrint("🔑 BranchId: $branchId");
-          debugPrint("🔑 BranchCode: $branchCode");
-          debugPrint("🔑 Username: $username");
-          debugPrint("🔑 UserId: $userId");
         } catch (e) {
           debugPrint("❌ JSON parse error: $e");
         }
       }
 
-      // ----------------------------------------------------------------
-      // STEP 6: Fallback — agar JSON se nahi mila to individual keys se lo
-      // ----------------------------------------------------------------
       if (token.isEmpty) {
         token = await deviceRepository.getSecuredValue(DeviceConstants.token);
       }
@@ -178,10 +154,6 @@ class CreatePasswordController extends GetxController {
       if (username.isEmpty) {
         username = await deviceRepository.getSecuredValue(DeviceConstants.username);
       }
-
-      debugPrint("✅ Final — Token: $token");
-      debugPrint("✅ Final — BranchId: $branchId");
-      debugPrint("✅ Final — BranchCode: $branchCode");
     } catch (e) {
       debugPrint("❌ _getStoredData error: $e");
     }
@@ -256,8 +228,7 @@ class CreatePasswordController extends GetxController {
         isConfirmPasswordValid.value;
   }
 
-  // ========== SNACKBARS ==========
-  void showErrorSnackbar(String message) {
+  void showErrorSnack(String message) {
     Get.snackbar(
       'Error',
       message,
@@ -271,7 +242,7 @@ class CreatePasswordController extends GetxController {
     );
   }
 
-  void showSuccessSnackbar(String message) {
+  void showSuccessSnack(String message) {
     Get.snackbar(
       'Success',
       message,
@@ -373,15 +344,14 @@ class CreatePasswordController extends GetxController {
       return;
     }
 
-    // ✅ Token & BranchId check — dono chahiye API ke liye
     if (token.isEmpty) {
-      showErrorSnackbar('Session token missing. Please login again.');
+      showErrorSnack('Session token missing. Please login again.');
       debugPrint("❌ Token missing");
       return;
     }
 
     if (branchId.isEmpty) {
-      showErrorSnackbar('Branch ID missing. Please login again.');
+      showErrorSnack('Branch ID missing. Please login again.');
       debugPrint("❌ BranchId missing");
       return;
     }
@@ -394,8 +364,8 @@ class CreatePasswordController extends GetxController {
       // ================================================================
       var res = await resetPasswordPresenter.changePasswordAPI(
         isLoading: true,
-        token: token,             // ✅ Login response se aaya
-        branchId: branchId,       // ✅ Login response se aaya
+        token: token,
+        branchId: branchId,
         oldPassword: oldPassword,
         newPassword: newPassword,
         passwordConfirmation: confirmPassword,
@@ -407,24 +377,23 @@ class CreatePasswordController extends GetxController {
         var deviceRepository = Get.find<DeviceRepository>();
 
 
-        showSuccessSnackbar(
+        showSuccessSnack(
             'Password changed successfully! Please login with your new password.');
 
         await Future.delayed(const Duration(seconds: 2));
 
-        // ✅ Sensitive data clear karo taaki user dobara login kare
         await deviceRepository.saveValueSecurely(DeviceConstants.token, '');
         await deviceRepository.saveValueSecurely(DeviceConstants.branchId, '');
 
         RouteManagement.goToLogin();
       } else {
-        showErrorSnackbar(
+        showErrorSnack(
             res?.message ?? 'Failed to change password. Please try again.');
       }
     } catch (e) {
       isLoading.value = false;
       debugPrint("❌ changePassword error: $e");
-      showErrorSnackbar('Network error. Please try again.');
+      showErrorSnack('Network error. Please try again.');
     }
   }
 

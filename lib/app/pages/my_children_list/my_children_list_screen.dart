@@ -228,7 +228,6 @@ class _MyChildrenListScreenState extends State<MyChildrenListScreen> {
   void _onChildSelected(ChildData child) {
     debugPrint("👶 Child selected: ${child.name} (ID: ${child.id})");
 
-    // Dashboard controller dhundho aur us child ka data load karo
     if (Get.isRegistered<DashboardController>()) {
       final dashboardController = Get.find<DashboardController>();
       dashboardController.switchStudent(child.id);
@@ -236,8 +235,6 @@ class _MyChildrenListScreenState extends State<MyChildrenListScreen> {
     } else {
       debugPrint("❌ DashboardController not registered!");
     }
-
-    // Home screen pe wapas jao
     Get.back();
   }
 

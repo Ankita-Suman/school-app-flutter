@@ -123,7 +123,7 @@ class Event {
   final String? targetAudience;
   final String? status;
   final String? sessionId;
-  final SchoolSession? schoolSession;   // ✅ YEH ADD KIYA
+  final SchoolSession? schoolSession;
   final String? createdAt;
   final String? updatedAt;
   final String? deletedAt;
@@ -161,7 +161,7 @@ class Event {
       targetAudience: json['target_audience'] as String?,
       status: json['status'] as String?,
       sessionId: json['session_id'] as String?,
-      schoolSession: json['school_session'] != null      // ✅ YEH ADD KIYA
+      schoolSession: json['school_session'] != null
           ? SchoolSession.fromJson(json['school_session'] as Map<String, dynamic>)
           : null,
       createdAt: json['created_at'] as String?,
@@ -184,7 +184,7 @@ class Event {
       'target_audience': targetAudience,
       'status': status,
       'session_id': sessionId,
-      'school_session': schoolSession?.toJson(),        // ✅ YEH ADD KIYA
+      'school_session': schoolSession?.toJson(),
       'created_at': createdAt,
       'updated_at': updatedAt,
       'deleted_at': deletedAt,
@@ -299,7 +299,6 @@ class Event {
   }
 }
 
-// ✅ NAYI CLASS — school_session ke liye
 class SchoolSession {
   final String? id;
   final String? session;

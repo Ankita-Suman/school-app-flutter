@@ -160,8 +160,13 @@ class ProfileWidget extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        'Class ${controller.profileData.value?.personal.classInfo.name ?? '1'} – ${controller.profileData.value?.personal.section.name ?? 'A'} - Session ${controller.profileData.value?.other.academic.session ?? '2025 – 26'}',
+                                        'Class ${controller.profileData.value?.personal.classInfo.name ?? '1'} – ${controller.profileData.value?.personal.section.name ?? 'A'}',
                                         style: Styles.whiteW400.copyWith(fontSize: 12),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        'Session - ${controller.profileData.value?.other.academic.session ?? '2025 – 26'}',
+                                        style: Styles.whiteW400.copyWith(fontSize: 11, color: Colors.white70),
                                       ),
                                       const SizedBox(height: 8),
                                       Wrap(
@@ -390,8 +395,7 @@ class ProfileWidget extends StatelessWidget {
   }
 }
 
-// ============================================================
-// ✅ PROFILE IMAGE PRELOADER (UNCHANGED)
+// ✅ PROFILE IMAGE PRELOADER
 // ============================================================
 class _ProfileImagePreloader extends StatefulWidget {
   final String imageUrl;
@@ -469,7 +473,6 @@ class _ProfileImagePreloaderState extends State<_ProfileImagePreloader> {
   }
 }
 
-// ========== PERSONAL TAB ==========
 class PersonalTab extends StatelessWidget {
   const PersonalTab({super.key});
 
@@ -531,12 +534,7 @@ class PersonalTab extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // ✅ Logout
           _buildLogoutContainer(controller),
-          const SizedBox(height: 12),
-
-          // ✅ Delete Account (opens confirmation dialog)
-          _buildDeleteAccountContainer(),
 
           const SizedBox(height: 20),
         ],
@@ -567,19 +565,39 @@ class PersonalTab extends StatelessWidget {
       onTap: () {
         Get.dialog(
           AlertDialog(
-            title: const Text('Logout'),
-            content: const Text('Are you sure you want to logout?'),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            title: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.orange.shade50,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.logout, color: Colors.orange.shade700, size: 22),
+                ),
+                const SizedBox(width: 10),
+                const Text('Logout'),
+              ],
+            ),
+            content: const Text(
+              'Are you sure you want to logout from this account?',
+              style: TextStyle(fontSize: 14, height: 1.4),
+            ),
             actions: [
               TextButton(
                 onPressed: () => Get.back(),
-                child: const Text('Cancel'),
+                child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
               ),
               TextButton(
                 onPressed: () {
                   Get.back();
                   controller.logoutAPI(isLoading: true);
                 },
-                child: const Text('Logout', style: TextStyle(color: Colors.red)),
+                child: const Text('Logout',
+                    style: TextStyle(color: Colors.orange, fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -617,100 +635,6 @@ class PersonalTab extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  // ✅ Delete Account container (opens confirmation dialog)
-  Widget _buildDeleteAccountContainer() {
-    return GestureDetector(
-      onTap: _showDeleteAccountDialog, // shows confirmation dialog
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-        decoration: BoxDecoration(
-          color: Colors.red.shade600,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.red.withOpacity(0.25),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.delete_forever, color: Colors.white, size: 20),
-            const SizedBox(width: 6),
-            Text(
-              'DELETE ACCOUNT',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-                fontFamily: GoogleFonts.sora().fontFamily,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ✅ Delete Account confirmation dialog → on confirm goes to OTP screen
-  void _showDeleteAccountDialog() {
-    Get.dialog(
-      AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Colors.red.shade50,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.warning_amber_rounded, color: Colors.red.shade600, size: 22),
-            ),
-            const SizedBox(width: 10),
-            const Text('Delete Account'),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Are you sure you want to delete your account?',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'This action is permanent and cannot be undone. '
-                  'All your profile data, documents and records will be permanently deleted.',
-              style: TextStyle(fontSize: 13, color: Colors.grey.shade700, height: 1.4),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
-          ),
-          TextButton(
-            onPressed: () {
-              Get.back(); // close dialog first
-            RouteManagement.goToDeleteAccount();
-            },
-            child: Text(
-              'Delete',
-              style: TextStyle(color: Colors.red.shade600, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -1034,7 +958,6 @@ class ParentsTab extends StatelessWidget {
   }
 }
 
-// ========== OTHER TAB (UNCHANGED) ==========
 class OtherTab extends StatelessWidget {
   const OtherTab({super.key});
 
@@ -1125,7 +1048,146 @@ class OtherTab extends StatelessWidget {
                   other?.transport.isRegistered == true ? 'Yes' : 'No'),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
+
+          // ✅ Delete Account — simple clean row (Other tab me)
+          _buildDeleteAccountRow(),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+
+  // ============================================================
+  // ✅ Delete Account — clean list tile style row (subtle, no red box)
+  // ============================================================
+  Widget _buildDeleteAccountRow() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.grey.shade200, width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: _showDeleteAccountDialog,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.red.shade50,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    Icons.delete_outline_rounded,
+                    color: Colors.red.shade600,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Delete Account',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.red.shade600,
+                          fontFamily: GoogleFonts.sora().fontFamily,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Permanently remove your account and all data',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey.shade600,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: Colors.grey.shade400,
+                  size: 22,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ✅ Delete Account confirmation dialog
+  void _showDeleteAccountDialog() {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.red.shade50,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.warning_amber_rounded,
+                  color: Colors.red.shade600, size: 22),
+            ),
+            const SizedBox(width: 10),
+            const Text('Delete Account'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Are you sure you want to delete your account?',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'This action is permanent and cannot be undone. '
+                  'All your profile data, documents and records will be permanently deleted.',
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade700, height: 1.4),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+          TextButton(
+            onPressed: () {
+              Get.back();
+              RouteManagement.goToDeleteAccount();
+            },
+            child: Text(
+              'Delete',
+              style: TextStyle(
+                  color: Colors.red.shade600, fontWeight: FontWeight.bold),
+            ),
+          ),
         ],
       ),
     );

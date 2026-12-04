@@ -30,7 +30,8 @@ class CreatePasswordScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -61,7 +62,7 @@ class CreatePasswordScreen extends StatelessWidget {
                         SizedBox(height: screenHeight * 0.01),
                         Text(
                           'Enter your new password to reset your account.\n\n'
-                              'Choose a strong password to keep your account secure.',
+                          'Choose a strong password to keep your account secure.',
                           style: Styles.whiteW40013,
                         ),
                         SizedBox(height: screenHeight * 0.025),
@@ -71,7 +72,6 @@ class CreatePasswordScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
@@ -99,42 +99,47 @@ class CreatePasswordScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // ============================================================
-                        // =================== OLD PASSWORD FIELD =====================
-                        // ============================================================
                         Text('Current Password', style: Styles.darkGryW700),
                         SizedBox(height: screenHeight * 0.01),
                         Obx(
-                              () => Column(
+                          () => Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
                                 decoration: BoxDecoration(
                                   color: controller.isOldPasswordFocused.value
                                       ? Colors.white
-                                      : (controller.oldPasswordController.text.isNotEmpty
-                                      ? Colors.blue.shade50
-                                      : Colors.grey.shade50),
+                                      : (controller.oldPasswordController.text
+                                              .isNotEmpty
+                                          ? Colors.blue.shade50
+                                          : Colors.grey.shade50),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: controller.oldPasswordErrors.value.isNotEmpty
+                                    color: controller
+                                            .oldPasswordErrors.value.isNotEmpty
                                         ? Colors.red
-                                        : (controller.isOldPasswordFocused.value ||
-                                        controller.oldPasswordController.text.isNotEmpty)
-                                        ? Colors.blue.shade700
-                                        : Colors.grey.shade300,
-                                    width: controller.oldPasswordErrors.value.isNotEmpty
+                                        : (controller.isOldPasswordFocused
+                                                    .value ||
+                                                controller.oldPasswordController
+                                                    .text.isNotEmpty)
+                                            ? Colors.blue.shade700
+                                            : Colors.grey.shade300,
+                                    width: controller
+                                            .oldPasswordErrors.value.isNotEmpty
                                         ? 1.5
-                                        : (controller.isOldPasswordFocused.value ||
-                                        controller.oldPasswordController.text.isNotEmpty)
-                                        ? 1.5
-                                        : 1,
+                                        : (controller.isOldPasswordFocused
+                                                    .value ||
+                                                controller.oldPasswordController
+                                                    .text.isNotEmpty)
+                                            ? 1.5
+                                            : 1,
                                   ),
                                 ),
                                 child: TextField(
                                   controller: controller.oldPasswordController,
                                   focusNode: controller.oldPasswordFocusNode,
-                                  obscureText: !controller.isOldPasswordVisible.value,
+                                  obscureText:
+                                      !controller.isOldPasswordVisible.value,
                                   style: Styles.darkBlcW400,
                                   onChanged: (value) {
                                     controller.validateOldPassword(value);
@@ -150,12 +155,17 @@ class CreatePasswordScreen extends StatelessWidget {
                                     prefixIcon: Icon(
                                       Icons.lock_outline,
                                       size: screenWidth * 0.05,
-                                      color: controller.oldPasswordErrors.value.isNotEmpty
+                                      color: controller.oldPasswordErrors.value
+                                              .isNotEmpty
                                           ? Colors.red
-                                          : (controller.isOldPasswordFocused.value ||
-                                          controller.oldPasswordController.text.isNotEmpty)
-                                          ? Colors.blue.shade700
-                                          : Colors.grey.shade500,
+                                          : (controller.isOldPasswordFocused
+                                                      .value ||
+                                                  controller
+                                                      .oldPasswordController
+                                                      .text
+                                                      .isNotEmpty)
+                                              ? Colors.blue.shade700
+                                              : Colors.grey.shade500,
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
@@ -163,24 +173,32 @@ class CreatePasswordScreen extends StatelessWidget {
                                             ? Icons.visibility_off
                                             : Icons.visibility,
                                         size: screenWidth * 0.05,
-                                        color: controller.oldPasswordErrors.value.isNotEmpty
+                                        color: controller.oldPasswordErrors
+                                                .value.isNotEmpty
                                             ? Colors.red
-                                            : (controller.isOldPasswordFocused.value ||
-                                            controller.oldPasswordController.text.isNotEmpty)
-                                            ? Colors.blue.shade700
-                                            : Colors.grey.shade500,
+                                            : (controller.isOldPasswordFocused
+                                                        .value ||
+                                                    controller
+                                                        .oldPasswordController
+                                                        .text
+                                                        .isNotEmpty)
+                                                ? Colors.blue.shade700
+                                                : Colors.grey.shade500,
                                       ),
-                                      onPressed: () => controller.toggleOldPasswordVisibility(),
+                                      onPressed: () => controller
+                                          .toggleOldPasswordVisibility(),
                                     ),
                                   ),
                                 ),
                               ),
                               if (controller.oldPasswordErrors.value.isNotEmpty)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 4, left: 4),
+                                  padding:
+                                      const EdgeInsets.only(top: 4, left: 4),
                                   child: Text(
                                     controller.oldPasswordErrors.value,
-                                    style: const TextStyle(fontSize: 12, color: Colors.red),
+                                    style: const TextStyle(
+                                        fontSize: 12, color: Colors.red),
                                   ),
                                 ),
                             ],
@@ -189,42 +207,47 @@ class CreatePasswordScreen extends StatelessWidget {
 
                         SizedBox(height: screenHeight * 0.025),
 
-                        // ============================================================
-                        // =================== NEW PASSWORD FIELD =====================
-                        // ============================================================
                         Text('New Password', style: Styles.darkGryW700),
                         SizedBox(height: screenHeight * 0.01),
                         Obx(
-                              () => Column(
+                          () => Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
                                 decoration: BoxDecoration(
                                   color: controller.isNewPasswordFocused.value
                                       ? Colors.white
-                                      : (controller.newPasswordController.text.isNotEmpty
-                                      ? Colors.blue.shade50
-                                      : Colors.grey.shade50),
+                                      : (controller.newPasswordController.text
+                                              .isNotEmpty
+                                          ? Colors.blue.shade50
+                                          : Colors.grey.shade50),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: controller.passwordErrors.value.isNotEmpty
+                                    color: controller
+                                            .passwordErrors.value.isNotEmpty
                                         ? Colors.red
-                                        : (controller.isNewPasswordFocused.value ||
-                                        controller.newPasswordController.text.isNotEmpty)
-                                        ? Colors.blue.shade700
-                                        : Colors.grey.shade300,
-                                    width: controller.passwordErrors.value.isNotEmpty
+                                        : (controller.isNewPasswordFocused
+                                                    .value ||
+                                                controller.newPasswordController
+                                                    .text.isNotEmpty)
+                                            ? Colors.blue.shade700
+                                            : Colors.grey.shade300,
+                                    width: controller
+                                            .passwordErrors.value.isNotEmpty
                                         ? 1.5
-                                        : (controller.isNewPasswordFocused.value ||
-                                        controller.newPasswordController.text.isNotEmpty)
-                                        ? 1.5
-                                        : 1,
+                                        : (controller.isNewPasswordFocused
+                                                    .value ||
+                                                controller.newPasswordController
+                                                    .text.isNotEmpty)
+                                            ? 1.5
+                                            : 1,
                                   ),
                                 ),
                                 child: TextField(
                                   controller: controller.newPasswordController,
                                   focusNode: controller.newPasswordFocusNode,
-                                  obscureText: !controller.isNewPasswordVisible.value,
+                                  obscureText:
+                                      !controller.isNewPasswordVisible.value,
                                   style: Styles.darkBlcW400,
                                   onChanged: (value) {
                                     controller.validateNewPassword(value);
@@ -240,12 +263,17 @@ class CreatePasswordScreen extends StatelessWidget {
                                     prefixIcon: Icon(
                                       Icons.lock_outline,
                                       size: screenWidth * 0.05,
-                                      color: controller.passwordErrors.value.isNotEmpty
+                                      color: controller
+                                              .passwordErrors.value.isNotEmpty
                                           ? Colors.red
-                                          : (controller.isNewPasswordFocused.value ||
-                                          controller.newPasswordController.text.isNotEmpty)
-                                          ? Colors.blue.shade700
-                                          : Colors.grey.shade500,
+                                          : (controller.isNewPasswordFocused
+                                                      .value ||
+                                                  controller
+                                                      .newPasswordController
+                                                      .text
+                                                      .isNotEmpty)
+                                              ? Colors.blue.shade700
+                                              : Colors.grey.shade500,
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
@@ -253,24 +281,32 @@ class CreatePasswordScreen extends StatelessWidget {
                                             ? Icons.visibility_off
                                             : Icons.visibility,
                                         size: screenWidth * 0.05,
-                                        color: controller.passwordErrors.value.isNotEmpty
+                                        color: controller
+                                                .passwordErrors.value.isNotEmpty
                                             ? Colors.red
-                                            : (controller.isNewPasswordFocused.value ||
-                                            controller.newPasswordController.text.isNotEmpty)
-                                            ? Colors.blue.shade700
-                                            : Colors.grey.shade500,
+                                            : (controller.isNewPasswordFocused
+                                                        .value ||
+                                                    controller
+                                                        .newPasswordController
+                                                        .text
+                                                        .isNotEmpty)
+                                                ? Colors.blue.shade700
+                                                : Colors.grey.shade500,
                                       ),
-                                      onPressed: () => controller.toggleNewPasswordVisibility(),
+                                      onPressed: () => controller
+                                          .toggleNewPasswordVisibility(),
                                     ),
                                   ),
                                 ),
                               ),
                               if (controller.passwordErrors.value.isNotEmpty)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 4, left: 4),
+                                  padding:
+                                      const EdgeInsets.only(top: 4, left: 4),
                                   child: Text(
                                     controller.passwordErrors.value,
-                                    style: const TextStyle(fontSize: 12, color: Colors.red),
+                                    style: const TextStyle(
+                                        fontSize: 12, color: Colors.red),
                                   ),
                                 ),
                             ],
@@ -278,43 +314,56 @@ class CreatePasswordScreen extends StatelessWidget {
                         ),
 
                         SizedBox(height: screenHeight * 0.025),
-
-                        // ============================================================
-                        // ================= CONFIRM PASSWORD FIELD ===================
-                        // ============================================================
                         Text('Confirm Password', style: Styles.darkGryW700),
                         SizedBox(height: screenHeight * 0.01),
                         Obx(
-                              () => Column(
+                          () => Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                  color: controller.isConfirmPasswordFocused.value
-                                      ? Colors.white
-                                      : (controller.confirmPasswordController.text.isNotEmpty
-                                      ? Colors.blue.shade50
-                                      : Colors.grey.shade50),
+                                  color:
+                                      controller.isConfirmPasswordFocused.value
+                                          ? Colors.white
+                                          : (controller
+                                                  .confirmPasswordController
+                                                  .text
+                                                  .isNotEmpty
+                                              ? Colors.blue.shade50
+                                              : Colors.grey.shade50),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: controller.confirmPasswordErrors.value.isNotEmpty
+                                    color: controller.confirmPasswordErrors
+                                            .value.isNotEmpty
                                         ? Colors.red
-                                        : (controller.isConfirmPasswordFocused.value ||
-                                        controller.confirmPasswordController.text.isNotEmpty)
-                                        ? Colors.blue.shade700
-                                        : Colors.grey.shade300,
-                                    width: controller.confirmPasswordErrors.value.isNotEmpty
+                                        : (controller.isConfirmPasswordFocused
+                                                    .value ||
+                                                controller
+                                                    .confirmPasswordController
+                                                    .text
+                                                    .isNotEmpty)
+                                            ? Colors.blue.shade700
+                                            : Colors.grey.shade300,
+                                    width: controller.confirmPasswordErrors
+                                            .value.isNotEmpty
                                         ? 1.5
-                                        : (controller.isConfirmPasswordFocused.value ||
-                                        controller.confirmPasswordController.text.isNotEmpty)
-                                        ? 1.5
-                                        : 1,
+                                        : (controller.isConfirmPasswordFocused
+                                                    .value ||
+                                                controller
+                                                    .confirmPasswordController
+                                                    .text
+                                                    .isNotEmpty)
+                                            ? 1.5
+                                            : 1,
                                   ),
                                 ),
                                 child: TextField(
-                                  controller: controller.confirmPasswordController,
-                                  focusNode: controller.confirmPasswordFocusNode,
-                                  obscureText: !controller.isConfirmPasswordVisible.value,
+                                  controller:
+                                      controller.confirmPasswordController,
+                                  focusNode:
+                                      controller.confirmPasswordFocusNode,
+                                  obscureText: !controller
+                                      .isConfirmPasswordVisible.value,
                                   style: Styles.darkBlcW400,
                                   onChanged: (value) {
                                     controller.validateConfirmPassword(value);
@@ -330,37 +379,53 @@ class CreatePasswordScreen extends StatelessWidget {
                                     prefixIcon: Icon(
                                       Icons.lock_outline,
                                       size: screenWidth * 0.05,
-                                      color: controller.confirmPasswordErrors.value.isNotEmpty
+                                      color: controller.confirmPasswordErrors
+                                              .value.isNotEmpty
                                           ? Colors.red
-                                          : (controller.isConfirmPasswordFocused.value ||
-                                          controller.confirmPasswordController.text.isNotEmpty)
-                                          ? Colors.blue.shade700
-                                          : Colors.grey.shade500,
+                                          : (controller.isConfirmPasswordFocused
+                                                      .value ||
+                                                  controller
+                                                      .confirmPasswordController
+                                                      .text
+                                                      .isNotEmpty)
+                                              ? Colors.blue.shade700
+                                              : Colors.grey.shade500,
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
-                                        controller.isConfirmPasswordVisible.value
+                                        controller
+                                                .isConfirmPasswordVisible.value
                                             ? Icons.visibility_off
                                             : Icons.visibility,
                                         size: screenWidth * 0.05,
-                                        color: controller.confirmPasswordErrors.value.isNotEmpty
+                                        color: controller.confirmPasswordErrors
+                                                .value.isNotEmpty
                                             ? Colors.red
-                                            : (controller.isConfirmPasswordFocused.value ||
-                                            controller.confirmPasswordController.text.isNotEmpty)
-                                            ? Colors.blue.shade700
-                                            : Colors.grey.shade500,
+                                            : (controller
+                                                        .isConfirmPasswordFocused
+                                                        .value ||
+                                                    controller
+                                                        .confirmPasswordController
+                                                        .text
+                                                        .isNotEmpty)
+                                                ? Colors.blue.shade700
+                                                : Colors.grey.shade500,
                                       ),
-                                      onPressed: () => controller.toggleConfirmPasswordVisibility(),
+                                      onPressed: () => controller
+                                          .toggleConfirmPasswordVisibility(),
                                     ),
                                   ),
                                 ),
                               ),
-                              if (controller.confirmPasswordErrors.value.isNotEmpty)
+                              if (controller
+                                  .confirmPasswordErrors.value.isNotEmpty)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 4, left: 4),
+                                  padding:
+                                      const EdgeInsets.only(top: 4, left: 4),
                                   child: Text(
                                     controller.confirmPasswordErrors.value,
-                                    style: const TextStyle(fontSize: 12, color: Colors.red),
+                                    style: const TextStyle(
+                                        fontSize: 12, color: Colors.red),
                                   ),
                                 ),
                             ],
@@ -368,20 +433,16 @@ class CreatePasswordScreen extends StatelessWidget {
                         ),
 
                         SizedBox(height: screenHeight * 0.04),
-
-                        // ============================================================
-                        // ==================== RESET BUTTON ==========================
-                        // ============================================================
                         Obx(
-                              () => Opacity(
+                          () => Opacity(
                             opacity: controller.isFormValid.value ? 1.0 : 0.5,
                             child: GradientButton(
                               onPressed: controller.isFormValid.value &&
-                                  !controller.isLoading.value
+                                      !controller.isLoading.value
                                   ? () {
-                                FocusScope.of(context).unfocus();
-                                controller.changePassword();
-                              }
+                                      FocusScope.of(context).unfocus();
+                                      controller.changePassword();
+                                    }
                                   : () {},
                               text: 'Reset Password',
                               icon: SvgPicture.asset(
@@ -394,9 +455,6 @@ class CreatePasswordScreen extends StatelessWidget {
                         ),
                         SizedBox(height: screenHeight * 0.02),
 
-                        // ============================================================
-                        // ================== BACK TO LOGIN ===========================
-                        // ============================================================
                         Center(
                           child: GestureDetector(
                             onTap: () => RouteManagement.goToLogin(),

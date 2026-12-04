@@ -34,7 +34,6 @@ class StudentFeeListController extends GetxController {
 
   StudentFeeSummary? get summary => feeStatusResponse.value?.data?.summary;
 
-  // ✅ CHANGED: Filter hata diya — ab sab students return karega
   List<StudentFeeStudent> get filteredStudents => allStudents;
 
   // ========== LIFECYCLE ==========

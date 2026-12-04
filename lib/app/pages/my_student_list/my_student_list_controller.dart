@@ -105,7 +105,6 @@ class MyStudentListController extends GetxController {
   // Total students count (calculated from list length in the model)
   int get totalStudents => studentData.value?.data?.totalStudentCount ?? 0;
 
-  // Class name - first student ke class info se (backend me top-level class_info nahi aata)
   String get className => (students != null && students!.isNotEmpty)
       ? students!.first.className
       : '';

@@ -491,7 +491,6 @@ abstract class Utility {
           ),
         ],
       ),
-      // ✅ CHANGED: Outside tap / back button pe dialog close nahi hoga
       barrierDismissible: false,
     );
   }
@@ -718,90 +717,6 @@ abstract class Utility {
       barrierDismissible: barrierDismissible,
     );
   }
-
-  // static void guestUserBottomSheet() async => Get.bottomSheet<dynamic>(
-  //       // GetBuilder<HomeController>(
-  //       //     builder: (_controller) =>
-  //       Container(
-  //         padding: Dimens.edgeInsets16_20_16_20,
-  //         width: Dimens.percentWidth(1),
-  //         decoration: BoxDecoration(
-  //           borderRadius: BorderRadius.only(
-  //             topLeft: Radius.circular(
-  //               Dimens.eight,
-  //             ),
-  //             topRight: Radius.circular(
-  //               Dimens.eight,
-  //             ),
-  //           ),
-  //           color: Colors.white,
-  //         ),
-  //         child: Column(
-  //           crossAxisAlignment: CrossAxisAlignment.center,
-  //           mainAxisSize: MainAxisSize.min,
-  //           children: [
-  //             Dimens.boxHeight16,
-  //             RichText(
-  //               maxLines: 1,
-  //               softWrap: true,
-  //               text: TextSpan(
-  //                 children: [
-  //                   TextSpan(
-  //                     text: StringConstants.welcomeTo,
-  //                     style: Styles.blackOnBoardSB20,
-  //                   ),
-  //                   TextSpan(
-  //                     text: StringConstants.buki,
-  //                     style: Styles.blackOnBoardBold20,
-  //                   ),
-  //                   WidgetSpan(
-  //                     // alignment: PlaceholderAlignment.middle,
-  //                     child: SizedBox(
-  //                       width: Dimens.twentyFive,
-  //                       height: Dimens.twentyFive,
-  //                       child: Lottie.asset(
-  //                         AssetConstants.wavyHand,
-  //                         frameRate: FrameRate.max,
-  //                         onLoaded: (LottieComposition d) {},
-  //                       ),
-  //                     ),
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //             Dimens.boxHeight25,
-  //             // SizedBox(
-  //             // width: Dimens.percentWidth(0.67),
-  //             //   child:
-  //             Padding(
-  //               padding: Dimens.edgeInsets27_0_27_0,
-  //               child: Text(
-  //                 StringConstants.accessAllFeature,
-  //                 style: Styles.blackReg14,
-  //                 textAlign: TextAlign.center,
-  //               ),
-  //             ),
-  //
-  //             // ),
-  //             Dimens.boxHeight45,
-  //             FormSubmitWidget(
-  //                 padding: Dimens.edgeInsets5,
-  //                 buttonHeight: Dimens.fiftyFive,
-  //                 text: StringConstants.registerLogin,
-  //                 textStyle: Styles.whiteBold16,
-  //                 buttonColor: ColorsValue.splashVioletColor,
-  //                 borderRadius: Dimens.fifty,
-  //                 onTap: () {
-  //                   RouteManagement.goToLoginRegister(isPasswordReset: false);
-  //                 }
-  //                 // RouteManagement.goToForgotPassword,
-  //                 ),
-  //             Dimens.boxHeight30,
-  //           ],
-  //         ),
-  //       ),
-  //       isScrollControlled: true,
-  //     );
 
   static String timeAgo(String createdAt) {
     var dateTime = DateTime.parse(createdAt);

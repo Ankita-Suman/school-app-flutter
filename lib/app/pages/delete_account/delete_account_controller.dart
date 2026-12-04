@@ -43,7 +43,6 @@ class DeleteAccountController extends GetxController {
   bool _isFetchingBranch = false;
   bool _branchCodeErrorShown = false;
 
-  // ============================================================
   // INIT
   // ============================================================
   @override
@@ -202,7 +201,6 @@ class DeleteAccountController extends GetxController {
           debugPrint(
               "✅ Branch saved: $branchCode | $branchName | id=${res.data?.branchId}");
 
-          // ✅ REMOVED: success snackbar — ab koi snackbar nahi aayega
         } else {
           schoolInfoData.value = null;
           _lastFetchedBranch = '';
@@ -275,14 +273,6 @@ class DeleteAccountController extends GetxController {
     final branchId = await _getBranchId();
     final token = await _getToken();
 
-    debugPrint('════════ SEND OTP ════════');
-    debugPrint('║ branchCode : $branchCode');
-    debugPrint('║ branchId   : $branchId');
-    debugPrint('║ username   : $username');
-    debugPrint(
-        '║ token      : ${token.isNotEmpty ? "${token.substring(0, 20)}..." : "EMPTY"}');
-    debugPrint('══════════════════════════');
-
     if (branchId.isEmpty) {
       Get.snackbar('Error', 'Branch ID missing. Please re-verify branch code.',
           snackPosition: SnackPosition.TOP,
@@ -308,13 +298,6 @@ class DeleteAccountController extends GetxController {
         username: username,
         token: token,
       );
-
-      debugPrint("════════ SEND OTP RESULT ════════");
-      debugPrint("res is null : ${res == null}");
-      debugPrint("res.status  : ${res?.status}");
-      debugPrint("res.message : ${res?.message}");
-      debugPrint("res.data    : ${res?.data?.toJson()}");
-      debugPrint("═════════════════════════════════");
 
       if (res != null && res.status == true) {
         isOtpStep.value = true;
@@ -365,15 +348,6 @@ class DeleteAccountController extends GetxController {
     final branchId = await _getBranchId();
     final token = await _getToken();
 
-    debugPrint('════════ VERIFY OTP ════════');
-    debugPrint('║ branchCode : $branchCode');
-    debugPrint('║ branchId   : $branchId');
-    debugPrint('║ username   : $username');
-    debugPrint('║ otp        : $otp');
-    debugPrint(
-        '║ token      : ${token.isNotEmpty ? "${token.substring(0, 20)}..." : "EMPTY"}');
-    debugPrint('════════════════════════════');
-
     if (branchId.isEmpty) {
       Get.snackbar('Error', 'Branch ID missing. Please re-verify branch code.',
           snackPosition: SnackPosition.TOP,
@@ -400,13 +374,6 @@ class DeleteAccountController extends GetxController {
         otp: otp,
         token: token,
       );
-
-      debugPrint("════════ VERIFY OTP RESULT ════════");
-      debugPrint("res is null : ${res == null}");
-      debugPrint("res.status  : ${res?.status}");
-      debugPrint("res.message : ${res?.message}");
-      debugPrint("res.data    : ${res?.data?.toJson()}");
-      debugPrint("═══════════════════════════════════");
 
       if (res != null && res.status == true) {
         Get.snackbar(

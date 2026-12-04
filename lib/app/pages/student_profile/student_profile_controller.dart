@@ -15,7 +15,6 @@ class StudentProfileController extends GetxController {
   var profileData = Rxn<ProfileData>();
   var isLoadingProfile = false.obs;
 
-  // Student ID - Route se milega
   String studentId = '';
 
   @override
@@ -72,7 +71,7 @@ class StudentProfileController extends GetxController {
         isLoading: false,
         token: token,          // ✅ dynamic
         branchId: branchId,    // ✅ dynamic
-        studentId: studentId,  // Route se mili studentId
+        studentId: studentId,
       );
 
       if (res != null && res.status == true) {

@@ -309,7 +309,6 @@ class DeleteAccountScreen extends StatelessWidget {
                 style: const TextStyle(fontSize: 11, color: Colors.red),
               ),
             ),
-          // ✅ REMOVED: 'Branch verified successfully' text row yahan se hata diya
         ],
       );
     });

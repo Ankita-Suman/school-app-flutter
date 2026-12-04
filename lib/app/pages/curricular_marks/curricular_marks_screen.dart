@@ -39,7 +39,6 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
     super.dispose();
   }
 
-  /// ✅ Single max marks (first element) — sabke liye same
   int _getSingleMaxMark(List<int?> apiMaxMarks) {
     if (apiMaxMarks.isEmpty) return 0;
     return apiMaxMarks.first ?? 0;
@@ -101,14 +100,14 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                     final fieldCount = controller.internalCount.value;
                     final labels = controller.internalLabels;
                     final singleMaxMark =
-                    _getSingleMaxMark(controller.maxMarks);
+                        _getSingleMaxMark(controller.maxMarks);
 
                     // Sync controllers with current students
                     final currentIds =
-                    students.map((s) => s['id'] as String).toSet();
+                        students.map((s) => s['id'] as String).toSet();
                     if (_currentStudentIds != currentIds) {
                       final toRemove =
-                      _currentStudentIds.difference(currentIds);
+                          _currentStudentIds.difference(currentIds);
                       for (var id in toRemove) {
                         if (_markControllers.containsKey(id)) {
                           for (var c in _markControllers[id]!) c.dispose();
@@ -121,10 +120,10 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                       }
                       for (var id in currentIds) {
                         if (!_markControllers.containsKey(id)) {
-                          final initialMarks = students
-                              .firstWhere((s) => s['id'] == id)['marks']
-                          as List<String>? ??
-                              List<String>.filled(fieldCount, '0');
+                          final initialMarks =
+                              students.firstWhere((s) => s['id'] == id)['marks']
+                                      as List<String>? ??
+                                  List<String>.filled(fieldCount, '0');
                           _markControllers[id] = initialMarks.map((m) {
                             final isZero = m == '0';
                             return TextEditingController(text: isZero ? '' : m);
@@ -133,19 +132,19 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                               List.generate(fieldCount, (_) => FocusNode());
                         } else {
                           final controllers = _markControllers[id]!;
-                          final currentMarks = students
-                              .firstWhere((s) => s['id'] == id)['marks']
-                          as List<String>? ??
-                              List<String>.filled(fieldCount, '0');
+                          final currentMarks =
+                              students.firstWhere((s) => s['id'] == id)['marks']
+                                      as List<String>? ??
+                                  List<String>.filled(fieldCount, '0');
                           for (int i = 0;
-                          i < controllers.length && i < currentMarks.length;
-                          i++) {
+                              i < controllers.length && i < currentMarks.length;
+                              i++) {
                             final node = _focusNodes[id]![i];
                             if (!node.hasFocus &&
                                 controllers[i].text != currentMarks[i]) {
                               final isZero = currentMarks[i] == '0';
                               controllers[i].text =
-                              isZero ? '' : currentMarks[i];
+                                  isZero ? '' : currentMarks[i];
                             }
                           }
                         }
@@ -190,13 +189,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                             .map((g) => g.groupName)
                                             .toList(),
                                         isLoading:
-                                        controller.isLoadingGroups.value,
+                                            controller.isLoadingGroups.value,
                                         onChanged: (val) {
                                           if (val != null) {
-                                            final group =
-                                            controller.examGroups.firstWhere(
-                                                    (g) =>
-                                                g.groupName == val);
+                                            final group = controller.examGroups
+                                                .firstWhere(
+                                                    (g) => g.groupName == val);
                                             controller
                                                 .onExamGroupChanged(group.id);
                                           }
@@ -208,12 +206,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                       child: _buildDropdownWithLoading(
                                         label: 'Term',
                                         value:
-                                        controller.selectedTermName.value,
+                                            controller.selectedTermName.value,
                                         items: controller.examTerms
                                             .map((t) => t.term)
                                             .toList(),
                                         isLoading:
-                                        controller.isLoadingTerms.value,
+                                            controller.isLoadingTerms.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final term = controller.examTerms
@@ -232,13 +230,13 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                     Expanded(
                                       child: _buildDropdownWithLoading(
                                         label: 'Class',
-                                        value: controller
-                                            .selectedClassName.value,
+                                        value:
+                                            controller.selectedClassName.value,
                                         items: controller.termClasses
                                             .map((c) => c.name)
                                             .toList(),
                                         isLoading:
-                                        controller.isLoadingClasses.value,
+                                            controller.isLoadingClasses.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final classItem = controller
@@ -261,22 +259,21 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                             .map((s) => s.name)
                                             .toList(),
                                         isLoading:
-                                        controller.isLoadingSections.value,
+                                            controller.isLoadingSections.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final section = controller
                                                 .termSections
                                                 .firstWhere(
                                                     (s) => s.name == val);
-                                            controller.onSectionChanged(
-                                                section.id);
+                                            controller
+                                                .onSectionChanged(section.id);
                                           }
                                         },
                                       ),
                                     ),
                                   ],
                                 ),
-                                // ❌ Subject dropdown REMOVED (subject API me nahi jaata)
                               ],
                             ),
                           ),
@@ -302,27 +299,25 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                               ),
                             )
                           else ...[
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text('Enter Marks',
-                                      style: Styles.darkBlcW60015),
-                                  // ✅ Single max mark display
-                                  Text(
-                                    'Max Marks: $singleMaxMark',
-                                    style: Styles.darkBlackW60012,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-
-                              if (fieldCount == 1)
-                                _buildSingleFieldStudents(
-                                    students, singleMaxMark)
-                              else
-                                _buildMultiFieldStudents(
-                                    students, labels, singleMaxMark),
-                            ],
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('Enter Marks',
+                                    style: Styles.darkBlcW60015),
+                                // ✅ Single max mark display
+                                Text(
+                                  'Max Marks: $singleMaxMark',
+                                  style: Styles.darkBlackW60012,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            if (fieldCount == 1)
+                              _buildSingleFieldStudents(students, singleMaxMark)
+                            else
+                              _buildMultiFieldStudents(
+                                  students, labels, singleMaxMark),
+                          ],
 
                           const SizedBox(height: 20),
                         ],
@@ -357,8 +352,8 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                         final marksList =
                             student['marks'] as List<String>? ?? [];
                         for (int i = 0;
-                        i < marksList.length && i < fieldCount;
-                        i++) {
+                            i < marksList.length && i < fieldCount;
+                            i++) {
                           final markStr = marksList[i];
                           if (markStr.isNotEmpty) {
                             final mark = int.tryParse(markStr);
@@ -385,8 +380,8 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                         child: GradientButton(
                           onPressed: canSave
                               ? () {
-                            controller.saveCoCurricularMarks();
-                          }
+                                  controller.saveCoCurricularMarks();
+                                }
                               : () {},
                           text: controller.isSaving.value
                               ? 'Saving...'
@@ -419,71 +414,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
         const SizedBox(height: 4),
         isLoading
             ? Container(
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(6),
-            border:
-            Border.all(color: Colors.grey.shade400, width: 1),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.15),
-                spreadRadius: 0,
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: const Center(
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          ),
-        )
-            : Builder(
-          builder: (btnContext) {
-            return GestureDetector(
-              onTap: () {
-                if (items.isEmpty) return;
-                final RenderBox renderBox =
-                btnContext.findRenderObject() as RenderBox;
-                final Offset offset =
-                renderBox.localToGlobal(Offset.zero);
-                final Size size = renderBox.size;
-                showMenu<String>(
-                  context: btnContext,
-                  color: Colors.white,
-                  surfaceTintColor: Colors.transparent,
-                  position: RelativeRect.fromLTRB(
-                    offset.dx,
-                    offset.dy + size.height,
-                    offset.dx + size.width,
-                    offset.dy + size.height + 100,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  elevation: 4,
-                  constraints: BoxConstraints(
-                    minWidth: size.width,
-                    maxWidth: size.width,
-                  ),
-                  items: _buildGenericMenuItems(items),
-                ).then((newValue) {
-                  if (newValue != null) onChanged(newValue);
-                });
-              },
-              child: Container(
                 height: 40,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(6),
-                  border:
-                  Border.all(color: Colors.grey.shade400, width: 1),
+                  border: Border.all(color: Colors.grey.shade400, width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.grey.withOpacity(0.15),
@@ -493,27 +429,85 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                     ),
                   ],
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        value.isNotEmpty ? value : '--',
-                        style: value.isNotEmpty
-                            ? Styles.darkBlcW600.copyWith(fontSize: 12)
-                            : const TextStyle(
-                            fontSize: 12, color: Colors.grey),
-                        overflow: TextOverflow.ellipsis,
+                child: const Center(
+                  child: SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ),
+              )
+            : Builder(
+                builder: (btnContext) {
+                  return GestureDetector(
+                    onTap: () {
+                      if (items.isEmpty) return;
+                      final RenderBox renderBox =
+                          btnContext.findRenderObject() as RenderBox;
+                      final Offset offset =
+                          renderBox.localToGlobal(Offset.zero);
+                      final Size size = renderBox.size;
+                      showMenu<String>(
+                        context: btnContext,
+                        color: Colors.white,
+                        surfaceTintColor: Colors.transparent,
+                        position: RelativeRect.fromLTRB(
+                          offset.dx,
+                          offset.dy + size.height,
+                          offset.dx + size.width,
+                          offset.dy + size.height + 100,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        elevation: 4,
+                        constraints: BoxConstraints(
+                          minWidth: size.width,
+                          maxWidth: size.width,
+                        ),
+                        items: _buildGenericMenuItems(items),
+                      ).then((newValue) {
+                        if (newValue != null) onChanged(newValue);
+                      });
+                    },
+                    child: Container(
+                      height: 40,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                        border:
+                            Border.all(color: Colors.grey.shade400, width: 1),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.15),
+                            spreadRadius: 0,
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              value.isNotEmpty ? value : '--',
+                              style: value.isNotEmpty
+                                  ? Styles.darkBlcW600.copyWith(fontSize: 12)
+                                  : const TextStyle(
+                                      fontSize: 12, color: Colors.grey),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Icon(Icons.keyboard_arrow_down,
+                              size: 16, color: Colors.grey),
+                        ],
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_down,
-                        size: 16, color: Colors.grey),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
-        ),
       ],
     );
   }
@@ -605,7 +599,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                       ),
                       child: (student['isAbsent'] as bool? ?? false)
                           ? const Icon(Icons.check,
-                          size: 14, color: Colors.white)
+                              size: 14, color: Colors.white)
                           : null,
                     ),
                     const SizedBox(width: 6),
@@ -629,9 +623,8 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                 maxMark: max,
                 isAbsent: student['isAbsent'] as bool? ?? false,
                 onChanged: (value) {
-                  controller.studentList[index]['marks'] = [
-                    value.isEmpty ? '0' : value
-                  ];
+                  controller.studentList[index]
+                      ['marks'] = [value.isEmpty ? '0' : value];
                   controller.markChanges();
                 },
               ),
@@ -644,10 +637,10 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
 
   // ===== MULTI-FIELD LAYOUT =====
   Widget _buildMultiFieldStudents(
-      List<Map<String, dynamic>> students,
-      List<String> labels,
-      int max, // ✅ single max
-      ) {
+    List<Map<String, dynamic>> students,
+    List<String> labels,
+    int max, // ✅ single max
+  ) {
     return Column(
       children: students.map((student) {
         final id = student['id'] as String;
@@ -744,7 +737,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                             ),
                             child: isAbsent
                                 ? const Icon(Icons.check,
-                                size: 12, color: Colors.white)
+                                    size: 12, color: Colors.white)
                                 : null,
                           ),
                           const SizedBox(width: 4),
@@ -770,15 +763,14 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                 width: double.infinity,
                 margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                 padding:
-                const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                 decoration: BoxDecoration(
                   color: const Color(0xFF6E6E8A),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children:
-                  List.generate(controllers.length, (i) {
+                  children: List.generate(controllers.length, (i) {
                     final label = labels.length > i ? labels[i] : 'M${i + 1}';
                     final isLast = i == controllers.length - 1;
 
@@ -802,13 +794,14 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                           _InvalidMarkField(
                             controller: controllers[i],
                             focusNode: focusNodes[i],
-                            maxMark: max, // ✅ single max
+                            maxMark: max,
+                            // ✅ single max
                             isAbsent: isAbsent,
                             width: 70,
                             height: 34,
                             onChanged: (value) {
                               final marksList = controller.studentList[index]
-                              ['marks'] as List<String>;
+                                  ['marks'] as List<String>;
                               marksList[i] = value.isEmpty ? '0' : value;
                               controller.markChanges();
                             },
@@ -909,11 +902,10 @@ class _InvalidMarkField extends StatelessWidget {
                 ),
               ),
               contentPadding:
-              const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
               isDense: true,
               hintText: '0',
-              hintStyle:
-              const TextStyle(color: Colors.white54, fontSize: 11),
+              hintStyle: const TextStyle(color: Colors.white54, fontSize: 11),
             ),
             onChanged: (value) {
               onChanged(value);

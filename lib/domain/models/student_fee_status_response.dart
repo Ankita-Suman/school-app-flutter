@@ -63,12 +63,10 @@ class StudentFeeStatusData {
       sectionId: json['section_id'] as String?,
       sessionId: json['session_id'] as String?,
 
-      // ✅ CHANGED: summary null-safe — agar nahi aaye to empty summary
       summary: json['summary'] != null
           ? StudentFeeSummary.fromJson(json['summary'] as Map<String, dynamic>)
           : StudentFeeSummary.empty(),
 
-      // ✅ students null-safe (pehle se hi theek tha)
       students: (json['students'] as List<dynamic>?)
           ?.whereType<Map<String, dynamic>>()
           .map((e) => StudentFeeStudent.fromJson(e))
@@ -110,7 +108,6 @@ class StudentFeeSummary {
     required this.label,
   });
 
-  // ✅ ADDED: Empty summary (jab API summary na bheje)
   factory StudentFeeSummary.empty() {
     return StudentFeeSummary(
       total: 0,
@@ -218,8 +215,6 @@ class StudentFeeStudent {
       'pending_amount': pendingAmount,
     };
   }
-
-  // ✅ Helper — kabhi API string bhejta hai, kabhi int
   static int _parseInt(dynamic value) {
     if (value == null) return 0;
     if (value is int) return value;

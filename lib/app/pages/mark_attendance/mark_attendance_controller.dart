@@ -507,7 +507,7 @@ class MarkAttendanceController extends GetxController {
     for (var classId in classGroups.keys) {
       final sections = classGroups[classId];
       if (sections != null && sections.isNotEmpty) {
-        result.add(sections.first); // pehla section representative ke taur pe
+        result.add(sections.first);
       }
     }
     return result;

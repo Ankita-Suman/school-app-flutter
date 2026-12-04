@@ -86,7 +86,6 @@ class TeacherDashboardData {
   List<DashboardCard> get meetingCards =>
       dashboardCards?.where((c) => c.type == DashboardCardType.meeting).toList() ?? [];
 
-  // ✅ FIXED: orElse hatao
   DashboardCard? getCardByType(DashboardCardType type) {
     for (var card in dashboardCards ?? []) {
       if (card.type == type) {
@@ -265,7 +264,6 @@ extension DashboardCardListExt on List<DashboardCard> {
   List<DashboardCard> get announcements => where((c) => c.isAnnouncement).toList();
   List<DashboardCard> get meetings => where((c) => c.isMeeting).toList();
 
-  // ✅ FIXED: orElse hatao
   DashboardCard? getByType(DashboardCardType type) {
     for (var card in this) {
       if (card.type == type) {

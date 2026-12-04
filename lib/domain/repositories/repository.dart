@@ -235,7 +235,6 @@ class Repository {
       debugPrint("Error : $e");
       debugPrint("Stack : $st");
       debugPrint("════════════════════════════════════");
-      // ❌ _deviceRepository.loginApi mat call karo — wo UnimplementedError throw karta hai
       return null;
     }
   }
@@ -1079,18 +1078,6 @@ Future<LeaveHistoryResponse?> getLeaveHistory({
         return null;
       }
     } catch (e, stackTrace) {
-      // ================================================================
-      // 💥 YAHAN LOGS — pata chalega exact kya error hai
-      // ================================================================
-      debugPrint("════════════════════════════════════════════════");
-      debugPrint("💥 getAllEvents CATCH BLOCK");
-      debugPrint("   Error: $e");
-      debugPrint("   Error runtimeType: ${e.runtimeType}");
-      debugPrint("   StackTrace:");
-      debugPrint("$stackTrace");
-      debugPrint("════════════════════════════════════════════════");
-
-      // Fallback call
       await _deviceRepository.getAllEvents(
         isLoading: isLoading,
         token: token,
@@ -1921,7 +1908,7 @@ Future<TermSectionResponse?> getTermSectionData({
     }
   }
 
-  Future<SaveAttendanceResponse?> saveAttendance({   // Object? ki jagah SaveAttendanceResponse?
+  Future<SaveAttendanceResponse?> saveAttendance({
     required bool isLoading,
     required String token,
     required String branchId,
@@ -1954,7 +1941,7 @@ Future<TermSectionResponse?> getTermSectionData({
       return null;
     }
   }
-  Future<SaveAttendanceResponse?> updateAttendance({   // Object? ki jagah SaveAttendanceResponse?
+  Future<SaveAttendanceResponse?> updateAttendance({
     required bool isLoading,
     required String token,
     required String branchId,

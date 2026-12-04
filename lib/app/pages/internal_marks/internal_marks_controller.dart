@@ -247,7 +247,6 @@ class InternalMarksController extends GetxController {
         studentList.clear();
       }
     } catch (e) {
-      debugPrint("❌ Error in getSubjectData: $e");
       subjects.clear();
       selectedSubjectId.value = '';
       selectedSubjectName.value = '';
@@ -317,7 +316,6 @@ class InternalMarksController extends GetxController {
         maxMarks.clear();
       }
     } catch (e) {
-      debugPrint("❌ Error in getInternalMarks: $e");
       studentList.clear();
       internalMarksData.value = null;
       internalCount.value = 0;

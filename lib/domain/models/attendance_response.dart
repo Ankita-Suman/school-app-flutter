@@ -105,7 +105,7 @@ class Summary {
   int? leave;
   int? notMarked;
   int? markedDays;
-  num? percentage; // Percentage kabhi double bhi ho sakta hai
+  num? percentage;
 
   Summary(
       {this.present,

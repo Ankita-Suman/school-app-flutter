@@ -98,7 +98,6 @@ class ChangePasswordController extends GetxController {
     _validateConfirmPassword();
   }
 
-  // ========== VALIDATION (no snackbars, only inline errors) ==========
   void _validatePassword() {
     String password = newPasswordController.text;
 
@@ -145,8 +144,7 @@ class ChangePasswordController extends GetxController {
     isFormValid.value = isPasswordValid.value && isConfirmPasswordValid.value;
   }
 
-  // ========== SNACKBARS (only non-red, kept for success / API errors) ==========
-  void showErrorSnackbar(String message) {
+  void showErrorSnack(String message) {
     // Changed to blue to avoid red
     Get.snackbar(
       'Error',
@@ -161,7 +159,7 @@ class ChangePasswordController extends GetxController {
     );
   }
 
-  void showSuccessSnackbar(String message) {
+  void showSuccessSnack(String message) {
     Get.snackbar(
       'Success',
       message,
@@ -237,7 +235,6 @@ class ChangePasswordController extends GetxController {
     }
 
     if (resetToken.isEmpty) {
-      // Show a non-red snackbar for token missing (critical)
       Get.snackbar(
         'Error',
         'Reset token not found. Please request a new password reset.',
@@ -270,16 +267,16 @@ class ChangePasswordController extends GetxController {
         var deviceRepository = Get.find<DeviceRepository>();
         await deviceRepository.saveValueSecurely(DeviceConstants.resetToken, '');
 
-        showSuccessSnackbar('Password reset successfully! Please login with your new password.');
+        showSuccessSnack('Password reset successfully! Please login with your new password.');
 
         await Future.delayed(const Duration(seconds: 2));
         RouteManagement.goToChangePasswordSuccessfully();
       } else {
-        showErrorSnackbar(res?.message ?? 'Failed to reset password. Please try again.');
+        showErrorSnack(res?.message ?? 'Failed to reset password. Please try again.');
       }
     } catch (e) {
       isLoading.value = false;
-      showErrorSnackbar('Network error. Please try again.');
+      showErrorSnack('Network error. Please try again.');
     }
   }
 

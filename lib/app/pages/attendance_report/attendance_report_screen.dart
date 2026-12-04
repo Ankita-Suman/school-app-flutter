@@ -26,7 +26,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
     final DateTime? picked = await showDialog<DateTime>(
       context: context,
       builder: (context) => MonthPickerDialog(
-        initialSelectedDate: controller.selectedDate.value, // 👈 yeh line important
+        initialSelectedDate:
+            controller.selectedDate.value, // 👈 yeh line important
       ),
     );
     if (picked != null) {
@@ -113,7 +114,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text('Month',
                                           style: Styles.darkBlueW400
@@ -128,7 +129,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                             borderRadius:
-                                            BorderRadius.circular(6),
+                                                BorderRadius.circular(6),
                                             border: Border.all(
                                                 color: Colors.grey.shade400,
                                                 width: 1),
@@ -152,7 +153,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                 // ---------- CLASS ----------
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text('Class',
                                           style: Styles.darkBlueW400
@@ -162,18 +164,22 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                         builder: (btnContext) {
                                           return GestureDetector(
                                             onTap: () {
-                                              final allClasses = controller.uniqueClassList;
+                                              final allClasses =
+                                                  controller.uniqueClassList;
                                               if (allClasses.isEmpty) return;
 
                                               final RenderBox renderBox =
-                                              btnContext.findRenderObject() as RenderBox;
-                                              final Offset offset = renderBox.localToGlobal(Offset.zero);
+                                                  btnContext.findRenderObject()
+                                                      as RenderBox;
+                                              final Offset offset = renderBox
+                                                  .localToGlobal(Offset.zero);
                                               final Size size = renderBox.size;
 
                                               showMenu<String>(
                                                 context: btnContext,
                                                 color: Colors.white,
-                                                surfaceTintColor: Colors.transparent,
+                                                surfaceTintColor:
+                                                    Colors.transparent,
                                                 position: RelativeRect.fromLTRB(
                                                   offset.dx,
                                                   offset.dy + size.height,
@@ -181,31 +187,39 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                                   offset.dy + size.height + 100,
                                                 ),
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(6),
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
                                                 ),
                                                 elevation: 4,
                                                 constraints: BoxConstraints(
                                                   minWidth: size.width,
                                                   maxWidth: size.width,
                                                 ),
-                                                items: _buildClassMenuItems(allClasses),
+                                                items: _buildClassMenuItems(
+                                                    allClasses),
                                               ).then((newValue) {
                                                 if (newValue != null) {
-                                                  controller.onClassChanged(newValue);
+                                                  controller
+                                                      .onClassChanged(newValue);
                                                 }
                                               });
                                             },
                                             child: Container(
                                               height: 40,
-                                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8),
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
-                                                borderRadius: BorderRadius.circular(6),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
                                                 border: Border.all(
-                                                    color: Colors.grey.shade400, width: 1),
+                                                    color: Colors.grey.shade400,
+                                                    width: 1),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: Colors.grey.withOpacity(0.15),
+                                                    color: Colors.grey
+                                                        .withOpacity(0.15),
                                                     spreadRadius: 0,
                                                     blurRadius: 4,
                                                     offset: const Offset(0, 2),
@@ -213,19 +227,31 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                                 ],
                                               ),
                                               child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
                                                 children: [
                                                   Expanded(
                                                     child: Text(
-                                                      controller.selectedClassName.value.isNotEmpty
-                                                          ? controller.selectedClassName.value
+                                                      controller
+                                                              .selectedClassName
+                                                              .value
+                                                              .isNotEmpty
+                                                          ? controller
+                                                              .selectedClassName
+                                                              .value
                                                           : '--',
-                                                      style: Styles.darkBlcW600.copyWith(fontSize: 12),
-                                                      overflow: TextOverflow.ellipsis,
+                                                      style: Styles.darkBlcW600
+                                                          .copyWith(
+                                                              fontSize: 12),
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
                                                   ),
-                                                  const Icon(Icons.keyboard_arrow_down,
-                                                      size: 16, color: Colors.grey),
+                                                  const Icon(
+                                                      Icons.keyboard_arrow_down,
+                                                      size: 16,
+                                                      color: Colors.grey),
                                                 ],
                                               ),
                                             ),
@@ -235,13 +261,14 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                     ],
                                   ),
                                 ),
-                                
+
                                 const SizedBox(width: 8),
 
                                 // ---------- SECTION ----------
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text('Section',
                                           style: Styles.darkBlueW400
@@ -249,95 +276,145 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                       const SizedBox(height: 4),
                                       sections.isEmpty
                                           ? Container(
-                    height: 40,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: Colors.grey.shade400, width: 1),
-                    boxShadow: [
-                    BoxShadow(
-                    color: Colors.grey.withOpacity(0.15),
-                    spreadRadius: 0,
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                    ),
-                    ],
-                    ),
-                    child: const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text('--', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                    ),
-                    )
-                                          : Builder(
-                                        builder: (btnContext) {
-                                          return GestureDetector(
-                                            onTap: () {
-                                              final RenderBox renderBox =
-                                              btnContext.findRenderObject() as RenderBox;
-                                              final Offset offset = renderBox.localToGlobal(Offset.zero);
-                                              final Size size = renderBox.size;   // ✅ box ka actual width/height
-
-                                              showMenu<String>(
-                                                context: btnContext,
-                                                color: Colors.white,               // ✅ background white
-                                                surfaceTintColor: Colors.transparent,   // ✅ M3 ka pink/purple tint hataya
-                                                position: RelativeRect.fromLTRB(
-                                                  offset.dx,
-                                                  offset.dy + size.height,          // ✅ box ke bilkul niche se attach
-                                                  offset.dx + size.width,
-                                                  offset.dy + size.height + 100,
-                                                ),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(6),
-                                                ),
-                                                elevation: 4,
-                                                constraints: BoxConstraints(
-                                                  minWidth: size.width,             // ✅ menu ki width box jitni
-                                                  maxWidth: size.width,
-                                                ),
-                                                items: _buildSectionMenuItems(sections),
-                                              ).then((newId) {
-                                                if (newId != null) {
-                                                  controller.onSectionSelected(newId);
-                                                }
-                                              });
-                                            },
-                                            child: Container(
                                               height: 40,
-                                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8),
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
-                                                borderRadius: BorderRadius.circular(6),
-                                                border: Border.all(color: Colors.grey.shade400, width: 1),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                                border: Border.all(
+                                                    color: Colors.grey.shade400,
+                                                    width: 1),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: Colors.grey.withOpacity(0.15),
+                                                    color: Colors.grey
+                                                        .withOpacity(0.15),
                                                     spreadRadius: 0,
                                                     blurRadius: 4,
                                                     offset: const Offset(0, 2),
                                                   ),
                                                 ],
                                               ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    sections
-                                                        .firstWhere(
-                                                          (s) => s.sectionId == selectedSectionId,
-                                                      orElse: () => sections.first,
-                                                    )
-                                                        .sectionName,
-                                                    style: Styles.darkBlcW600.copyWith(fontSize: 12),
-                                                  ),
-                                                  const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.grey),
-                                                ],
+                                              child: const Align(
+                                                alignment: Alignment.centerLeft,
+                                                child: Text('--',
+                                                    style: TextStyle(
+                                                        fontSize: 12,
+                                                        color: Colors.grey)),
                                               ),
+                                            )
+                                          : Builder(
+                                              builder: (btnContext) {
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    final RenderBox renderBox =
+                                                        btnContext
+                                                                .findRenderObject()
+                                                            as RenderBox;
+                                                    final Offset offset =
+                                                        renderBox.localToGlobal(
+                                                            Offset.zero);
+                                                    final Size size = renderBox
+                                                        .size; // ✅ box ka actual width/height
+
+                                                    showMenu<String>(
+                                                      context: btnContext,
+                                                      color: Colors.white,
+                                                      // ✅ background white
+                                                      surfaceTintColor:
+                                                          Colors.transparent,
+                                                      position:
+                                                          RelativeRect.fromLTRB(
+                                                        offset.dx,
+                                                        offset.dy + size.height,
+                                                        offset.dx + size.width,
+                                                        offset.dy +
+                                                            size.height +
+                                                            100,
+                                                      ),
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(6),
+                                                      ),
+                                                      elevation: 4,
+                                                      constraints:
+                                                          BoxConstraints(
+                                                        minWidth: size.width,
+                                                        maxWidth: size.width,
+                                                      ),
+                                                      items:
+                                                          _buildSectionMenuItems(
+                                                              sections),
+                                                    ).then((newId) {
+                                                      if (newId != null) {
+                                                        controller
+                                                            .onSectionSelected(
+                                                                newId);
+                                                      }
+                                                    });
+                                                  },
+                                                  child: Container(
+                                                    height: 40,
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 8),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6),
+                                                      border: Border.all(
+                                                          color: Colors
+                                                              .grey.shade400,
+                                                          width: 1),
+                                                      boxShadow: [
+                                                        BoxShadow(
+                                                          color: Colors.grey
+                                                              .withOpacity(
+                                                                  0.15),
+                                                          spreadRadius: 0,
+                                                          blurRadius: 4,
+                                                          offset: const Offset(
+                                                              0, 2),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          sections
+                                                              .firstWhere(
+                                                                (s) =>
+                                                                    s.sectionId ==
+                                                                    selectedSectionId,
+                                                                orElse: () =>
+                                                                    sections
+                                                                        .first,
+                                                              )
+                                                              .sectionName,
+                                                          style: Styles
+                                                              .darkBlcW600
+                                                              .copyWith(
+                                                                  fontSize: 12),
+                                                        ),
+                                                        const Icon(
+                                                            Icons
+                                                                .keyboard_arrow_down,
+                                                            size: 16,
+                                                            color: Colors.grey),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
                                             ),
-                                          );
-                                        },
-                                      ),
                                     ],
                                   ),
                                 ),
@@ -463,7 +540,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                                   '${summary.overallAttendancePercentage ?? 0}%',
                                   style: Styles.darkBlcW70020,
                                 ),
-                                Text('Attendance', style: Styles.darkBlueW40010),
+                                Text('Attendance',
+                                    style: Styles.darkBlueW40010),
                               ],
                             ),
                           ),
@@ -487,7 +565,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                               width: 12,
                               height: 12,
                               decoration: BoxDecoration(
-                                  color: item.colorValue, shape: BoxShape.circle)),
+                                  color: item.colorValue,
+                                  shape: BoxShape.circle)),
                           const SizedBox(width: 8),
                           Expanded(
                               child: Text(item.label ?? '',
@@ -670,12 +749,12 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
 
     return items;
   }
-
 }
 
 // ========== MONTH PICKER DIALOG ==========
 class MonthPickerDialog extends StatefulWidget {
   final DateTime initialSelectedDate;
+
   const MonthPickerDialog({super.key, required this.initialSelectedDate});
 
   @override
@@ -729,7 +808,6 @@ class _MonthPickerDialogState extends State<MonthPickerDialog> {
           crossAxisSpacing: 8,
           children: List.generate(12, (index) {
             final month = index + 1;
-            // 👇 Check karo ki ye month aur year currently selected hai ya nahi
             bool isSelected = _viewingYear == widget.initialSelectedDate.year &&
                 month == widget.initialSelectedDate.month;
 
@@ -740,14 +818,16 @@ class _MonthPickerDialogState extends State<MonthPickerDialog> {
               },
               child: Container(
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.blue.shade100 : Colors.grey.shade100,
+                  color:
+                      isSelected ? Colors.blue.shade100 : Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
                   child: Text(
                     _monthName(month),
                     style: TextStyle(
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
                       color: isSelected ? Colors.blue : Colors.black87,
                     ),
                   ),
@@ -772,8 +852,18 @@ class _MonthPickerDialogState extends State<MonthPickerDialog> {
 
   String _monthName(int month) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
     ];
     return months[month - 1];
   }

@@ -44,7 +44,6 @@ class VerifyBranchCodeController extends GetxController {
 
   // ========== FETCH SCHOOL INFO BY BRANCH CODE (API) ==========
   Future<void> fetchSchoolInfoForBranch(String branchCode) async {
-    // ✅ 1. Yahan 'branchCode' wo hai jo user ne input field me type kiya hai
     if (branchCode.isEmpty || branchCode.length < 3) return;
     if (_isFetching) return;
 
@@ -54,16 +53,12 @@ class VerifyBranchCodeController extends GetxController {
 
     _isFetching = true;
     try {
-      // ✅ 2. Device Repository ko yahan initialize karo (Yeh missing tha)
       var deviceRepo = Get.find<DeviceRepository>();
 
-      // ✅ 3. User ka type kiya hua branchCode save karo
       await deviceRepo.saveValueSecurely(DeviceConstants.branchCode, branchCode);
 
       isLoading.value = true;
 
-      // ✅ 4. API me yahi user-typed branchCode bhejo verify karne ke liye
-      // (branchCodeController!.text use karne ki zaroorat nahi, parameter me already aya hai)
       var res = await loginStudentPresenter.getSchoolInfo(
         isLoading: false,
         branchCode: branchCode,
@@ -80,27 +75,18 @@ class VerifyBranchCodeController extends GetxController {
           _lastFetchedBranch.value = branchCode;
           isBranchVerified.value = true;
 
-          // ============================================================
-          // ✅ 5. API SE AAYE PURE MODEL KO SAVE KARO (Jaise aaya hai waise hi)
-          // ============================================================
 
-          // (A) Pura model JSON string me save karo
           await deviceRepo.saveValueSecurely(
               DeviceConstants.schoolInfo,
               jsonEncode(res.toJson())
           );
 
-          // (B) Alag-alag fields bhi save karo taaki Login screen par aasani se use ho sake
           await deviceRepo.saveValueSecurely(DeviceConstants.branchId, res.data?.branchId ?? '');
         //  await deviceRepo.saveValueSecurely('school_name', schoolName);
           await deviceRepo.saveValueSecurely('branch_name', branchName);
           await deviceRepo.saveValueSecurely('branch_code', branchCode);
           await deviceRepo.saveValueSecurely('logo_url', res.data?.logoUrl ?? '');
 
-          debugPrint("✅ User-typed branchCode saved: $branchCode");
-          debugPrint("✅ Full Model saved successfully");
-
-          // ✅ 6. Sab kuch save hone ke baad Login Screen par navigate karo
           await Future.delayed(const Duration(milliseconds: 500));
           RouteManagement.goToLogin();
 
@@ -127,9 +113,7 @@ class VerifyBranchCodeController extends GetxController {
     }
   }
 
-  // ✅ Button click par API hit karne ke liye
   void verifyBranchCode() {
-    // User ne jo type kiya hai wo yahan aayega
     String branchCode = branchCodeController?.text.trim() ?? '';
 
     if (branchCode.isEmpty) {
@@ -145,7 +129,7 @@ class VerifyBranchCodeController extends GetxController {
     }
 
     branchCodeError.value = '';
-    fetchSchoolInfoForBranch(branchCode); // Function me bhej diya
+    fetchSchoolInfoForBranch(branchCode);
   }
 
   // ========== VALIDATION (only branch code) ==========

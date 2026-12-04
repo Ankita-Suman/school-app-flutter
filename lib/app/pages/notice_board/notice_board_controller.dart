@@ -8,7 +8,6 @@ import '../dashboard/dashboard_controller.dart';
 class NoticeBoardController extends GetxController {
   final TextEditingController searchController = TextEditingController();
 
-  // ✅ RxString — Obx ke andar yahi use hoga
   var searchText = ''.obs;
   var allAnnouncements = <Announcement>[].obs;
   var filteredAnnouncements = <Announcement>[].obs;

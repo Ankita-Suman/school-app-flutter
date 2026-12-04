@@ -5,7 +5,7 @@ class ResponseModel {
     this.errorCode,
   });
 
-  final dynamic data;  // ✅ dynamic - String/Map/List sab handle karega
+  final dynamic data;
   final bool hasError;
   final int? errorCode;
 }

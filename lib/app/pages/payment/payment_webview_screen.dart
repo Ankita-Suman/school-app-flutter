@@ -6,11 +6,8 @@ class PaymentWebViewScreen extends StatefulWidget {
   final String paymentUrl;
   final String orderId;
 
-  /// URL patterns jinme mile to success maana jayega.
-  /// Apne gateway ke callback/return URL ke hisaab se customize karein.
   final List<String> successPatterns;
 
-  /// URL patterns jinme mile to failure maana jayega.
   final List<String> failurePatterns;
 
   const PaymentWebViewScreen({
@@ -50,9 +47,8 @@ class PaymentWebViewScreen extends StatefulWidget {
 class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
   late final WebViewController _controller;
   bool _isLoading = true;
-  bool _isHandled = false;        // double-fire se bachne ke liye
-  bool _initialLoadDone = false;  // initial page load track karne ke liye
-
+  bool _isHandled = false;
+  bool _initialLoadDone = false;
   @override
   void initState() {
     super.initState();
@@ -82,7 +78,6 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           onNavigationRequest: (request) {
             if (_isHandled) return NavigationDecision.prevent;
 
-            // Initial payment page load ko kabhi block mat karo
             if (!_initialLoadDone) return NavigationDecision.navigate;
 
             final handled = _checkUrl(request.url, preventNavigation: true);

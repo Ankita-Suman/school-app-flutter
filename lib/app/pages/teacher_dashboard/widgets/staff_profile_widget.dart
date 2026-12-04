@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../app.dart';
 import '../teacher_dashboard_controller.dart';
@@ -30,7 +31,9 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
       await launchUrl(phoneUri);
     } else {
       Get.snackbar('Error', 'Could not open dialer.',
-          snackPosition: SnackPosition.TOP, backgroundColor: Colors.red, colorText: Colors.white);
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: Colors.red,
+          colorText: Colors.white);
     }
   }
 
@@ -55,8 +58,13 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
         return Stack(
           children: [
             Positioned(
-              top: 0, left: 0, right: 0,
-              child: SvgPicture.asset(AssetConstants.icBlueBg, width: double.infinity, height: backgroundHeight, fit: BoxFit.cover),
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SvgPicture.asset(AssetConstants.icBlueBg,
+                  width: double.infinity,
+                  height: backgroundHeight,
+                  fit: BoxFit.cover),
             ),
             SafeArea(
               child: Column(
@@ -85,7 +93,12 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
-                          BoxShadow(color: Colors.grey.withOpacity(0.08), spreadRadius: 1, blurRadius: 8, offset: const Offset(0, 2)),
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.08),
+                            spreadRadius: 1,
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
                         ],
                       ),
                       child: Row(
@@ -115,15 +128,22 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     return Stack(
       children: [
         Positioned(
-          top: 0, left: 0, right: 0,
-          child: SvgPicture.asset(AssetConstants.icBlueBg, width: double.infinity, height: backgroundHeight, fit: BoxFit.cover),
+          top: 0,
+          left: 0,
+          right: 0,
+          child: SvgPicture.asset(AssetConstants.icBlueBg,
+              width: double.infinity,
+              height: backgroundHeight,
+              fit: BoxFit.cover),
         ),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                GestureDetector(onTap: () => Get.back(), child: SvgPicture.asset(AssetConstants.icBackBg)),
+                GestureDetector(
+                    onTap: () => Get.back(),
+                    child: SvgPicture.asset(AssetConstants.icBackBg)),
                 const SizedBox(width: 8),
                 Text('Staff Profile', style: Styles.whiteBold),
               ],
@@ -146,7 +166,11 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
             children: [
               Text(
                 title,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isSelected ? Colors.blue.shade700 : Colors.grey.shade600),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: isSelected ? Colors.blue.shade700 : Colors.grey.shade600,
+                ),
               ),
               const SizedBox(height: 4),
               Container(
@@ -242,32 +266,29 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
             ],
           ),
 
-          // ✅ Reset Password + Logout Row
+          // ✅ Sirf Reset Password + Logout row (Delete Account hata diya)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
                 Expanded(
                   child: _buildOutlinedActionButton(
-                    label: 'Reset Password', icon: Icons.lock_reset,
+                    label: 'Reset Password',
+                    icon: Icons.lock_reset,
                     onPressed: () => RouteManagement.goToStaffResetPassword(),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: _buildOutlinedActionButton(
-                    label: 'Logout', icon: Icons.logout,
-                    onPressed: _showLogoutDialog, isDestructive: true,
+                    label: 'Logout',
+                    icon: Icons.logout,
+                    onPressed: _showLogoutDialog,
+                    isDestructive: true,
                   ),
                 ),
               ],
             ),
-          ),
-
-          // ✅ Delete Account button (opens confirmation dialog)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: _buildDeleteAccountButton(),
           ),
 
           const SizedBox(height: 20),
@@ -321,11 +342,27 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
           _buildInfoCard(
             title: 'Document Uploads',
             children: [
-              _buildDocumentRow(label: 'Resume (PDF, DOC)', fileName: controller.resumeFileName, onTap: () => controller.uploadResume()),
-              _buildDocumentRow(label: 'Joining Letter', fileName: controller.joiningLetterFileName, onTap: () => controller.uploadJoiningLetter()),
-              _buildDocumentRow(label: 'Other Documents', fileName: controller.otherDocumentsFileName, onTap: () => controller.uploadOtherDocuments(), isMultiple: true),
+              _buildDocumentRow(
+                  label: 'Resume (PDF, DOC)',
+                  fileName: controller.resumeFileName,
+                  onTap: () => controller.uploadResume()),
+              _buildDocumentRow(
+                  label: 'Joining Letter',
+                  fileName: controller.joiningLetterFileName,
+                  onTap: () => controller.uploadJoiningLetter()),
+              _buildDocumentRow(
+                  label: 'Other Documents',
+                  fileName: controller.otherDocumentsFileName,
+                  onTap: () => controller.uploadOtherDocuments(),
+                  isMultiple: true),
             ],
           ),
+
+          const SizedBox(height: 16),
+
+          // ✅ Delete Account — clean row (Other Details ke andar)
+          _buildDeleteAccountRow(),
+
           const SizedBox(height: 20),
         ],
       ),
@@ -341,7 +378,12 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.06), spreadRadius: 1, blurRadius: 4, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.06),
+            spreadRadius: 1,
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Column(
@@ -355,7 +397,8 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     );
   }
 
-  Widget _buildInfoRow(String label, String value, {IconData? icon, Color? iconBgColor, Color? iconColor}) {
+  Widget _buildInfoRow(String label, String value,
+      {IconData? icon, Color? iconBgColor, Color? iconColor}) {
     IconData getIcon(String label) {
       if (label.contains('Date') || label.contains('Birth') || label.contains('Joining')) return Icons.calendar_today_outlined;
       if (label.contains('Email')) return Icons.email_outlined;
@@ -406,7 +449,8 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 32, height: 32,
+            width: 32,
+            height: 32,
             decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(8)),
             child: Center(child: Icon(iconData, size: 16, color: fgColor)),
           ),
@@ -420,7 +464,10 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
                 (isContactField && value.isNotEmpty && value != '--')
                     ? GestureDetector(
                   onTap: () => _makePhoneCall(value),
-                  child: Text(value, style: Styles.darkBlcW600.copyWith(color: Colors.blue.shade700, decoration: TextDecoration.underline)),
+                  child: Text(value,
+                      style: Styles.darkBlcW600.copyWith(
+                          color: Colors.blue.shade700,
+                          decoration: TextDecoration.underline)),
                 )
                     : Text(value, style: Styles.darkBlcW600),
               ],
@@ -443,7 +490,12 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     );
   }
 
-  Widget _buildDocumentRow({required String label, required String fileName, required VoidCallback onTap, bool isMultiple = false}) {
+  Widget _buildDocumentRow({
+    required String label,
+    required String fileName,
+    required VoidCallback onTap,
+    bool isMultiple = false,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
@@ -456,10 +508,16 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
               Expanded(
                 child: Text(
                   fileName.isNotEmpty ? fileName : 'No file chosen',
-                  style: TextStyle(fontSize: 13, color: fileName.isNotEmpty ? Colors.green.shade700 : Colors.grey.shade500),
+                  style: TextStyle(
+                      fontSize: 13,
+                      color: fileName.isNotEmpty ? Colors.green.shade700 : Colors.grey.shade500),
                 ),
               ),
-              IconButton(icon: Icon(Icons.attach_file, color: Colors.blue.shade700), onPressed: onTap, tooltip: isMultiple ? 'Upload multiple files' : 'Upload file'),
+              IconButton(
+                icon: Icon(Icons.attach_file, color: Colors.blue.shade700),
+                onPressed: onTap,
+                tooltip: isMultiple ? 'Upload multiple files' : 'Upload file',
+              ),
             ],
           ),
           if (isMultiple)
@@ -469,21 +527,33 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     );
   }
 
-  Widget _buildOutlinedActionButton({required String label, required IconData icon, required VoidCallback onPressed, bool isDestructive = false}) {
+  Widget _buildOutlinedActionButton({
+    required String label,
+    required IconData icon,
+    required VoidCallback onPressed,
+    bool isDestructive = false,
+  }) {
     return Container(
       decoration: BoxDecoration(
         color: isDestructive ? Colors.red.shade50 : Colors.blue.shade50,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: isDestructive ? Colors.red.shade300 : Colors.blue.shade300, width: 1.5),
+        border: Border.all(
+            color: isDestructive ? Colors.red.shade300 : Colors.blue.shade300,
+            width: 1.5),
       ),
       child: ElevatedButton.icon(
         onPressed: onPressed,
         icon: Icon(icon, size: 16),
-        label: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDestructive ? Colors.red.shade700 : Colors.blue.shade700)),
+        label: Text(label,
+            style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: isDestructive ? Colors.red.shade700 : Colors.blue.shade700)),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           foregroundColor: isDestructive ? Colors.red.shade700 : Colors.blue.shade700,
-          elevation: 0, shadowColor: Colors.transparent,
+          elevation: 0,
+          shadowColor: Colors.transparent,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
           minimumSize: const Size(0, 40),
@@ -492,25 +562,79 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     );
   }
 
-  // ✅ Delete Account filled red button
-  Widget _buildDeleteAccountButton() {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton.icon(
-        onPressed: _showDeleteAccountDialog, // shows confirmation dialog
-        icon: const Icon(Icons.delete_forever, size: 16, color: Colors.white),
-        label: const Text(
-          'Delete Account',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.red.shade600,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          shadowColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-          minimumSize: const Size(0, 40),
+  // ============================================================
+  // ✅ Delete Account — clean row (Other Details ke andar)
+  // ============================================================
+  Widget _buildDeleteAccountRow() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.grey.shade200, width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: _showDeleteAccountDialog,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.red.shade50,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    Icons.delete_outline_rounded,
+                    color: Colors.red.shade600,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Delete Account',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.red.shade600,
+                          fontFamily: GoogleFonts.sora().fontFamily,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Permanently remove your account and all data',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey.shade600,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: Colors.grey.shade400,
+                  size: 22,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -535,7 +659,7 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
     );
   }
 
-  // ✅ Delete Account confirmation dialog → on confirm goes to OTP screen
+  // ✅ Delete Account confirmation dialog
   void _showDeleteAccountDialog() {
     Get.dialog(
       AlertDialog(
@@ -548,7 +672,8 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
                 color: Colors.red.shade50,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.warning_amber_rounded, color: Colors.red.shade600, size: 22),
+              child: Icon(Icons.warning_amber_rounded,
+                  color: Colors.red.shade600, size: 22),
             ),
             const SizedBox(width: 10),
             const Text('Delete Account'),
@@ -577,8 +702,8 @@ class _StaffProfileWidgetState extends State<StaffProfileWidget> {
           ),
           TextButton(
             onPressed: () {
-              Get.back(); // close dialog first
-             RouteManagement.goToDeleteAccount();
+              Get.back();
+              RouteManagement.goToDeleteAccount();
             },
             child: Text(
               'Delete',
@@ -652,18 +777,22 @@ class _ProfileCardState extends State<_ProfileCard> {
       child: Column(
         children: [
           Container(
-            width: 80, height: 80,
+            width: 80,
+            height: 80,
             decoration: BoxDecoration(color: Colors.blue.shade50, shape: BoxShape.circle),
             child: widget.controller.photo.isNotEmpty
                 ? ClipOval(
               child: Image.network(
                 widget.controller.photo,
-                width: 80, height: 80, fit: BoxFit.cover,
+                width: 80,
+                height: 80,
+                fit: BoxFit.cover,
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) return child;
                   return const Center(
                     child: SizedBox(
-                      width: 24, height: 24,
+                      width: 24,
+                      height: 24,
                       child: CircularProgressIndicator(color: Colors.blue, strokeWidth: 2),
                     ),
                   );

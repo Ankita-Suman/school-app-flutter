@@ -324,7 +324,6 @@ class EditAttendanceController extends GetxController {
         }
       }
     } catch (e) {
-      debugPrint('❌ getClassAttendanceData error: $e');
       allStudents.clear();
       isAttendanceMarkedForToday.value = false;
       attendanceStatusMessage.value = 'Failed to load attendance data.';

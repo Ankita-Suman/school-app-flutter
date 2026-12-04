@@ -249,7 +249,6 @@ class LoginController extends GetxController {
     String password = passwordController?.text.trim() ?? '';
     String branchCode = branchInfoData.value?.data?.branchCode ?? savedBranchCode.value;
 
-    debugPrint("📦 Login API me bheja ja raha branchCode: $branchCode");
 
     var res = await loginStudentPresenter.loginAPI(
       isLoading: true,
@@ -264,14 +263,12 @@ class LoginController extends GetxController {
       // STEP 1: PURA LOGIN RESPONSE SAVE
       await saveFullLoginResponse(res);
 
-      // STEP 2: ALAG-ALAG VALUES SAVE
       String token = '${res.data?.token}';
       String branchId = '${res.data?.branchId}';
 
       String? apiRole = res.data?.user.userType.toLowerCase() ?? '';
       String navigationRole = apiRole.isNotEmpty ? apiRole : 'student';
 
-      // ✅ FIX: Parent ke liye default_student_id save karo, Student ke liye studentId
       String studentIdToSave = '${res.data?.user.studentId}';
       if (navigationRole == 'parent') {
         // Agar auth me default_student_id hai to use karo

@@ -117,10 +117,13 @@ class MoreWidget extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        'Class ${controller.profileData.value?.personal.classInfo.name ?? '1'} – ${controller.profileData.value?.personal.section.name ?? 'A'} - Session ${controller.profileData.value?.other.academic.session ?? '2025 – 26'}',
-                                        style: Styles.whiteW400,
-                                        softWrap: true,
-                                        overflow: TextOverflow.visible,
+                                        'Class ${controller.profileData.value?.personal.classInfo.name ?? '1'} – ${controller.profileData.value?.personal.section.name ?? 'A'}',
+                                        style: Styles.whiteW400.copyWith(fontSize: 12),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        'Session - ${controller.profileData.value?.other.academic.session ?? '2025 – 26'}',
+                                        style: Styles.whiteW400.copyWith(fontSize: 11, color: Colors.white70),
                                       ),
                                       const SizedBox(height: 8),
                                       Wrap(
@@ -268,12 +271,11 @@ class MoreWidget extends StatelessWidget {
 }
 
 // ==========================================
-// ✅ UPDATED CombinedGridWidget
+// ✅ UPDATED CombinedGridWidget (Fast + Light Blue Snackbar)
 // ==========================================
 class CombinedGridWidget extends StatelessWidget {
   const CombinedGridWidget({super.key});
 
-  // ✅ यहाँ 'icon' में String (SVG पाथ) और IconData (Vector) दोनों को सपोर्ट किया गया है
   final List<Map<String, dynamic>> allMenuItems = const [
     {'icon': AssetConstants.icWork, 'label': 'Home Work'},
     {'icon': AssetConstants.icLsn, 'label': 'Lesson Plan'},
@@ -286,9 +288,9 @@ class CombinedGridWidget extends StatelessWidget {
     {'icon': AssetConstants.icExams, 'label': 'Examinations'},
     {'icon': AssetConstants.icTimeline, 'label': 'Timeline'},
     {'icon': AssetConstants.icDoc, 'label': 'My Documents'},
-    {'icon': Icons.people_alt, 'label': 'My Classmates'}, // ✅ नया जोड़ा गया (Index 11)
-    {'icon': Icons.account_balance_wallet, 'label': 'Fees'}, // ✅ Index 12
-    {'icon': AssetConstants.icApply, 'label': 'Apply Leave'}, // ✅ Index 13
+    {'icon': Icons.people_alt, 'label': 'My Classmates'},
+    {'icon': Icons.account_balance_wallet, 'label': 'Fees'},
+    {'icon': AssetConstants.icApply, 'label': 'Apply Leave'},
     {'icon': Icons.alt_route, 'label': 'Routes'},
     {'icon': AssetConstants.icTo, 'label': 'To Do List'},
     {'icon': AssetConstants.icLib, 'label': 'Library'},
@@ -349,27 +351,43 @@ class CombinedGridWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         switch (index) {
-          case 4:
-            RouteManagement.goToZoomLiveClasses();
-            break;
           case 7:
             RouteManagement.goToAttendanceRecord();
             break;
           case 10:
             RouteManagement.goToStudentDocuments();
             break;
-          case 11: // ✅ My Classmates का क्लिक एक्शन
-          // ⚠️ सुनिश्चित करें कि RouteManagement में goToMyClassmates नाम का मेथड हो
+          case 11:
             RouteManagement.goToMyClassmate();
             break;
-          case 12: // ✅ Index 12 पर शिफ्ट हो गया
+          case 12:
             RouteManagement.goToFeesDetails();
             break;
-          case 13: // ✅ Index 13 पर शिफ्ट हो गया
+          case 13:
             RouteManagement.goToApplyLeave();
             break;
           default:
-            Get.snackbar('Info', 'Coming Soon');
+          // ✅ FAST + LIGHT BLUE SNACKBAR
+            Get.snackbar(
+              'Coming Soon',
+              '$label will be available in the upcoming release.',
+              snackPosition: SnackPosition.BOTTOM,
+              backgroundColor: const Color(0xFFB3E5FC), // ✅ Light Blue
+              colorText: const Color(0xFF01579B),          // ✅ Dark blue text
+              duration: const Duration(milliseconds: 800), // ✅ Fast — 0.8 sec
+              margin: const EdgeInsets.all(12),
+              borderRadius: 10,
+              icon: Icon(
+                Icons.info_outline,
+                color: Color(0xFF01579B),
+              ),
+              shouldIconPulse: false,
+              barBlur: 0,
+              overlayBlur: 0,
+              animationDuration: const Duration(milliseconds: 150),
+              forwardAnimationCurve: Curves.easeOut,
+              reverseAnimationCurve: Curves.easeIn,
+            );
         }
       },
       child: Container(
@@ -386,7 +404,6 @@ class CombinedGridWidget extends StatelessWidget {
             iconData is String
                 ? SvgPicture.asset(iconData, height: 28, width: 28, fit: BoxFit.contain)
                 : Icon(iconData as IconData, size: 28, color: Colors.blue.shade700),
-
             const SizedBox(height: 8),
             Flexible(
               child: Text(

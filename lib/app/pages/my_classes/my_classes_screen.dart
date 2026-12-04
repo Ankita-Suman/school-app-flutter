@@ -395,7 +395,7 @@ class _MyClassesScreenState extends State<MyClassesScreen> {
                       children: [
                         if (classItem.sectionName.isNotEmpty)
                           TextSpan(
-                            text: ' - ${classItem.sectionName}', // जैसे: - Heven
+                            text: ' - ${classItem.sectionName}',
                             style: const TextStyle(
                               fontSize: 18,
                               color: Colors.black, // Section Name का Color (Black)

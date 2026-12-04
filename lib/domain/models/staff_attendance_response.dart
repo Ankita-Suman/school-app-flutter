@@ -105,7 +105,7 @@ class StaffSummary {
   int? leave;
   int? notMarked;
   int? markedDays;
-  num? percentage; // Percentage kabhi double bhi ho sakta hai
+  num? percentage;
 
   StaffSummary(
       {this.present,
@@ -145,7 +145,7 @@ class StaffSummary {
 class StaffDay {
   String? date;
   String? weekday;
-  String? status; // Null ho sakta hai (agar mark nahi hua hai)
+  String? status;
   String? checkIn;
   String? checkOut;
   String? source;

@@ -22,9 +22,6 @@ class _CreateHomeworkScreenState extends State<CreateHomeworkScreen> {
     'fileName': 'algebra_worksheet.pdf',
     'fileSize': '245 KB',
   };
-
-  // ========== ADD MORE OPTIONS ==========
-  // ========== ADD MORE OPTIONS DATA ==========
   final List<Map<String, dynamic>> addMoreOptions = [
     {
       'icon': Icons.photo_camera_outlined,
