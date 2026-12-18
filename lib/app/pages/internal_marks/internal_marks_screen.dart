@@ -279,7 +279,9 @@ class _InternalMarksScreenState extends State<InternalMarksScreen> {
                                 children: [
                                   Text('Enter Internal Marks', style: Styles.darkBlcW60015),
                                   Text(
-                                    'Max Marks: ${effectiveMaxMarks.join(', ')}',
+                                    effectiveMaxMarks.isNotEmpty
+                                        ? 'Max Marks: ${effectiveMaxMarks.join(', ')}'
+                                        : 'Max Marks: --',
                                     style: Styles.darkBlackW60012,
                                   ),
                                 ],

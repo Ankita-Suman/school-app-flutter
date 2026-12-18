@@ -1,3 +1,5 @@
+// internal_marks_controller.dart
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../device/device_constants.dart';
@@ -15,14 +17,14 @@ class InternalMarksController extends GetxController {
 
   InternalMarksController(this.presenter);
 
-  // ===== LOADING STATES (renamed with underscore to avoid conflict) =====
+  // ===== LOADING STATES =====
   var isLoadingGroups = false.obs;
   var isLoadingTerms = false.obs;
   var isLoadingClasses = false.obs;
   var isLoadingSections = false.obs;
   var isLoadingSubjects = false.obs;
   final _isLoadingStudents = false.obs;
-  final _isLoadingData = false.obs; // overall
+  final _isLoadingData = false.obs;
 
   var hasChanges = false.obs;
   var isSaving = false.obs;
@@ -98,7 +100,10 @@ class InternalMarksController extends GetxController {
         token: token,
         branchId: branchId,
       );
-      if (res != null && res.status == true && res.data != null && res.data.isNotEmpty) {
+      if (res != null &&
+          res.status == true &&
+          res.data != null &&
+          res.data.isNotEmpty) {
         examGroupData.value = res;
         selectedExamGroupId.value = res.data.first.id;
         selectedExamGroupName.value = res.data.first.groupName;
@@ -133,7 +138,10 @@ class InternalMarksController extends GetxController {
         branchId: branchId,
         examinationGroupId: examinationGroupId,
       );
-      if (res != null && res.status == true && res.data != null && res.data.isNotEmpty) {
+      if (res != null &&
+          res.status == true &&
+          res.data != null &&
+          res.data.isNotEmpty) {
         examTermData.value = res;
         selectedTermId.value = res.data.first.id;
         selectedTermName.value = res.data.first.term;
@@ -166,7 +174,10 @@ class InternalMarksController extends GetxController {
         token: token,
         branchId: branchId,
       );
-      if (res != null && res.status == true && res.data != null && res.data.isNotEmpty) {
+      if (res != null &&
+          res.status == true &&
+          res.data != null &&
+          res.data.isNotEmpty) {
         termClassData.value = res;
         selectedClassId.value = res.data.first.id;
         selectedClassName.value = res.data.first.name;
@@ -200,7 +211,10 @@ class InternalMarksController extends GetxController {
         branchId: branchId,
         classId: classId,
       );
-      if (res != null && res.status == true && res.data != null && res.data.isNotEmpty) {
+      if (res != null &&
+          res.status == true &&
+          res.data != null &&
+          res.data.isNotEmpty) {
         termSectionData.value = res;
         selectedSectionId.value = res.data.first.id;
         selectedSectionName.value = res.data.first.name;
@@ -234,7 +248,10 @@ class InternalMarksController extends GetxController {
         classId: classId,
         sectionId: sectionId,
       );
-      if (res != null && res.status == true && res.data != null && res.data.isNotEmpty) {
+      if (res != null &&
+          res.status == true &&
+          res.data != null &&
+          res.data.isNotEmpty) {
         subjectData.value = res;
         subjects.value = res.data;
         selectedSubjectId.value = res.data.first.id;
@@ -289,15 +306,31 @@ class InternalMarksController extends GetxController {
 
       if (res != null && res.status == true && res.data != null) {
         internalMarksData.value = res;
-        internalCount.value = res.data!.internalCount;
-        internalLabels.value = res.data!.internalLabels;
-        maxMarks.value = res.data!.maxMarks;
+
+        // ✅ Fallback for count — agar 0 aaye to 1
+        final int count =
+        res.data!.internalCount > 0 ? res.data!.internalCount : 1;
+        internalCount.value = count;
+
+        // ✅ Fallback for labels
+        if (res.data!.internalLabels.isNotEmpty) {
+          internalLabels.value = res.data!.internalLabels;
+        } else {
+          internalLabels.value = List.generate(count, (i) => 'M${i + 1}');
+        }
+
+        // ✅ Fallback for maxMarks — agar empty aaye to 100
+        if (res.data!.maxMarks.isNotEmpty) {
+          maxMarks.value = res.data!.maxMarks;
+        } else {
+          maxMarks.value = List.generate(count, (_) => 100);
+        }
 
         final students = res.data!.students;
         studentList.assignAll(students.map((student) {
           final marksList = student.internalMarks.isNotEmpty
               ? student.internalMarks.map((e) => e.toString()).toList()
-              : List<String>.filled(res.data!.internalCount, '0');
+              : List<String>.filled(count, '0');
           return {
             'id': student.id,
             'name': student.fullName,
@@ -402,12 +435,11 @@ class InternalMarksController extends GetxController {
     }
   }
 
-  // ========== MARK CHANGES ==========
   void markChanges() {
     hasChanges.value = true;
   }
 
-  // ========== HANDLE DROPDOWN CHANGES ==========
+  // ========== DROPDOWN HANDLERS ==========
   void onExamGroupChanged(String newGroupId) {
     selectedExamGroupId.value = newGroupId;
     final group = examGroupData.value?.data.firstWhere((g) => g.id == newGroupId);
@@ -429,7 +461,8 @@ class InternalMarksController extends GetxController {
 
   void onClassChanged(String newClassId) {
     selectedClassId.value = newClassId;
-    final classItem = termClassData.value?.data.firstWhere((c) => c.id == newClassId);
+    final classItem =
+    termClassData.value?.data.firstWhere((c) => c.id == newClassId);
     if (classItem != null) {
       selectedClassName.value = classItem.name;
       getTermSectionData(classId: newClassId)
@@ -439,7 +472,8 @@ class InternalMarksController extends GetxController {
 
   void onSectionChanged(String newSectionId) {
     selectedSectionId.value = newSectionId;
-    final section = termSectionData.value?.data.firstWhere((s) => s.id == newSectionId);
+    final section =
+    termSectionData.value?.data.firstWhere((s) => s.id == newSectionId);
     if (section != null) {
       selectedSectionName.value = section.name;
       getSubjectData(
@@ -486,7 +520,7 @@ class InternalMarksController extends GetxController {
   List<SimpleClass> get termClasses => termClassData.value?.data ?? [];
   List<SimpleSection> get termSections => termSectionData.value?.data ?? [];
   List<Subjects> get subjectList => subjects;
-  bool get isLoadingData => _isLoadingData.value; // fixed
-  bool get isLoadingStudents => _isLoadingStudents.value; // fixed
+  bool get isLoadingData => _isLoadingData.value;
+  bool get isLoadingStudents => _isLoadingStudents.value;
   bool get canSave => hasChanges.value && !isSaving.value;
 }

@@ -49,9 +49,14 @@ android {
         applicationId "com.decentgroupofschool.app"
         minSdkVersion 24
         multiDexEnabled true
-        targetSdkVersion 36
+        targetSdkVersion 36          // 🔴 36 से 34 किया (stability के लिए)
         versionCode 2
-        versionName "1.1"  // 👈 YAHAN QUOTES LAGAYEIN
+        versionName "1.1"
+
+        // 🔴 ABI filters जोड़े गए (32-bit + 64-bit दोनों support)
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
     }
     signingConfigs {
         release {

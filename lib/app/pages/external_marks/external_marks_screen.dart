@@ -16,14 +16,8 @@ class ExternalMarksScreen extends StatefulWidget {
 class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
   late final ExternalMarksController controller;
 
-  // Persistent maps keyed by student id → controller / focus node
   final Map<String, TextEditingController> _markControllers = {};
   final Map<String, FocusNode> _focusNodes = {};
-
-  // Temporary hardcoded max marks until backend is fixed
-  static const int maxMarks = 80;
-
-  // Keep track of current student ids to clean up removed ones
   Set<String> _currentStudentIds = {};
 
   @override
@@ -82,12 +76,14 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                   ),
                 ),
                 const SizedBox(height: 30),
-
                 Expanded(
                   child: Obx(() {
                     if (controller.isLoadingData) {
                       return const Center(child: CircularProgressIndicator());
                     }
+
+                    // ✅ Dynamic max marks from API
+                    final int maxMarks = controller.maxMarks;
 
                     return SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -259,7 +255,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                               );
                             }
 
-                            // Clean up controllers for students no longer in the list
+                            // Clean up controllers for removed students
                             final currentIds =
                             students.map((s) => s['id'] as String).toSet();
                             final toRemove = _currentStudentIds
@@ -283,10 +279,10 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                                 _focusNodes[id] = FocusNode();
                               } else {
                                 final newMark = student['marks'] ?? '0';
-                                final controller = _markControllers[id]!;
+                                final ctrl = _markControllers[id]!;
                                 if (!_focusNodes[id]!.hasFocus &&
-                                    controller.text != newMark) {
-                                  controller.text = newMark;
+                                    ctrl.text != newMark) {
+                                  ctrl.text = newMark;
                                 }
                               }
                             }
@@ -318,6 +314,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                                     student['isAbsent'] as bool? ?? false,
                                     textController: textController,
                                     focusNode: focusNode,
+                                    maxMarks: maxMarks, // ✅ dynamic
                                     onMarkChanged: (value) {
                                       controller.studentList[index]['marks'] =
                                       value.isEmpty ? '0' : value;
@@ -353,7 +350,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                   }),
                 ),
 
-                // ---------- SAVE BUTTON (with validation) ----------
+                // ---------- SAVE BUTTON ----------
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -368,22 +365,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                     ],
                   ),
                   child: Obx(() {
-                    // Check if any student has an invalid mark (exceeds maxMarks)
-                    bool hasInvalidMarks = false;
-                    final students = controller.studentList;
-                    for (var student in students) {
-                      final isAbsent = student['isAbsent'] as bool? ?? false;
-                      if (!isAbsent) {
-                        final markStr = student['marks'] as String? ?? '0';
-                        final mark = int.tryParse(markStr);
-                        if (mark != null && mark > maxMarks) {
-                          hasInvalidMarks = true;
-                          break;
-                        }
-                      }
-                    }
-
-                    final bool canSave = controller.canSave && !hasInvalidMarks;
+                    final bool canSave = controller.canSave;
                     final bool isSaving = controller.isSaving.value;
 
                     return SizedBox(
@@ -411,7 +393,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     );
   }
 
-  // ========== DROPDOWN BUILDER (unchanged) ==========
+  // ========== DROPDOWN BUILDER ==========
   Widget _buildDropdown({
     required String label,
     required String value,
@@ -487,7 +469,8 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.grey),
+                    const Icon(Icons.keyboard_arrow_down,
+                        size: 16, color: Colors.grey),
                   ],
                 ),
               ),
@@ -498,7 +481,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     );
   }
 
-  // ========== GENERIC MENU ITEMS (unchanged) ==========
+  // ========== GENERIC MENU ITEMS ==========
   List<PopupMenuEntry<String>> _buildGenericMenuItems(List<String> items) {
     final List<PopupMenuEntry<String>> menuItems = [];
 
@@ -526,7 +509,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     return menuItems;
   }
 
-  // ========== STUDENT ROW (unchanged) ==========
+  // ========== STUDENT ROW (Dynamic maxMarks) ==========
   Widget _buildStudentRow({
     required String studentId,
     required String name,
@@ -535,13 +518,13 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     required bool isAbsent,
     required TextEditingController textController,
     required FocusNode focusNode,
+    required int maxMarks, // ✅ dynamic
     required ValueChanged<String> onMarkChanged,
     required VoidCallback onAbsentToggled,
   }) {
-    // Validate mark against max
     final String markStr = textController.text;
     bool isInvalid = false;
-    if (markStr.isNotEmpty) {
+    if (markStr.isNotEmpty && maxMarks > 0) {
       final mark = int.tryParse(markStr);
       if (mark != null && mark > maxMarks) {
         isInvalid = true;
@@ -551,11 +534,9 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ---------- Main row ----------
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Student info
             Expanded(
               flex: 2,
               child: Column(
@@ -566,7 +547,6 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                 ],
               ),
             ),
-            // Absent toggle
             GestureDetector(
               onTap: onAbsentToggled,
               child: Row(
@@ -578,7 +558,9 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                       color: isAbsent ? Colors.blue.shade700 : Colors.white,
                       borderRadius: BorderRadius.circular(4),
                       border: Border.all(
-                        color: isAbsent ? Colors.blue.shade700 : Colors.grey.shade400,
+                        color: isAbsent
+                            ? Colors.blue.shade700
+                            : Colors.grey.shade400,
                         width: 2,
                       ),
                     ),
@@ -592,14 +574,15 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: isAbsent ? Colors.blue.shade700 : Colors.grey.shade600,
+                      color: isAbsent
+                          ? Colors.blue.shade700
+                          : Colors.grey.shade600,
                     ),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: 12),
-            // Marks input
             Container(
               width: 55,
               height: 34,
@@ -627,17 +610,14 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   hintText: '0',
-                  hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 12),
+                  hintStyle:
+                  TextStyle(color: Colors.grey.shade400, fontSize: 12),
                 ),
-                onChanged: (value) {
-                  onMarkChanged(value);
-                },
+                onChanged: onMarkChanged,
               ),
             ),
           ],
         ),
-
-        // ---------- Error message (right‑aligned below the text field) ----------
         if (isInvalid)
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -645,7 +625,7 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
               alignment: Alignment.centerRight,
               child: Text(
                 'Max marks is $maxMarks',
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 10,
                   color: Colors.red,
                   fontWeight: FontWeight.w500,

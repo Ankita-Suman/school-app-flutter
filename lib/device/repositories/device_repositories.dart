@@ -291,7 +291,14 @@ Future<ResponseModel> submitStaffLeaveApplication({
   }) {
     throw UnimplementedError();
   }
-
+  Future<ResponseModel> checkAppVersionAPI({
+    required bool isLoading,
+    required String platform,
+    required String version,
+    String? token,
+  }) {
+    throw UnimplementedError();
+  }
   Future<ResponseModel> getProfileDetailsAPI({
     required bool isLoading,
     required String token,

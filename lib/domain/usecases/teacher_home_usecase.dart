@@ -9,6 +9,7 @@ import '../models/get_student_attendance_response.dart';
 import '../models/my_classmates_response.dart';
 import '../models/profile_response.dart';
 import '../models/term_attendance_student_response.dart';
+import '../models/version_check_response.dart';
 
 /// Use case for getting the data from the API
 class TeacherHomeUseCases {
@@ -565,4 +566,16 @@ class TeacherHomeUseCases {
         classId: classId,
         sectionId: sectionId,
       );
+
+  Future<VersionCheckResponse?> checkAppVersion({
+    required bool isLoading,
+    required String platform,
+    required String version,
+  }) async {
+    return await repository.checkAppVersionAPI(
+      isLoading: isLoading,
+      platform: platform,
+      version: version,
+    );
+  }
 }

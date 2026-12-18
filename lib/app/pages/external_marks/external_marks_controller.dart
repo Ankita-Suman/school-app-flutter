@@ -1,4 +1,4 @@
-// external_marks_controller.dart (updated)
+// external_marks_controller.dart
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,7 +18,7 @@ class ExternalMarksController extends GetxController {
   ExternalMarksController(this.presenter);
 
   var isLoading = false.obs;
-  var hasChanges = false.obs; // track changes
+  var hasChanges = false.obs;
   var isSaving = false.obs;
 
   // ========== EXAM GROUPS ==========
@@ -48,11 +48,10 @@ class ExternalMarksController extends GetxController {
   var selectedSubjectId = ''.obs;
   var selectedSubjectName = ''.obs;
 
-  // ========== STUDENTS (EXTERNAL MARKS) ==========
+  // ========== STUDENTS ==========
   var studentList = <Map<String, dynamic>>[].obs;
   final _isLoadingStudents = false.obs;
 
-  // 🔁 Track subject ID for each API call to ignore stale responses
   String _lastRequestSubjectId = '';
 
   @override
@@ -68,7 +67,6 @@ class ExternalMarksController extends GetxController {
     ]);
   }
 
-  // ========== CLEAR STUDENT DATA ==========
   void _clearStudentData() {
     studentList.clear();
     externalMarksData.value = null;
@@ -296,7 +294,7 @@ class ExternalMarksController extends GetxController {
     }
   }
 
-  // ========== GET EXTERNAL MARKS (with stale response guard) ==========
+  // ========== GET EXTERNAL MARKS ==========
   Future<void> getExternalMarks() async {
     try {
       if (selectedExamGroupId.isEmpty ||
@@ -308,7 +306,6 @@ class ExternalMarksController extends GetxController {
         return;
       }
 
-      // 🔑 Store the subject ID for this request
       final String requestSubjectId = selectedSubjectId.value;
       _lastRequestSubjectId = requestSubjectId;
 
@@ -341,9 +338,8 @@ class ExternalMarksController extends GetxController {
         internalCount: '1',
       );
 
-      // 🛡️ If the subject changed while waiting, ignore this response
       if (_lastRequestSubjectId != selectedSubjectId.value) {
-        debugPrint("⏳ Ignoring stale response for subject: $requestSubjectId (current: ${selectedSubjectId.value})");
+        debugPrint("⏳ Ignoring stale response for subject: $requestSubjectId");
         return;
       }
 
@@ -380,7 +376,6 @@ class ExternalMarksController extends GetxController {
 
   // ========== SAVE EXTERNAL MARKS ==========
   Future<void> saveExternalMarks() async {
-    // ... (unchanged, same as before) ...
     try {
       if (studentList.isEmpty) {
         Get.snackbar('Error', 'No students to save.',
@@ -457,14 +452,21 @@ class ExternalMarksController extends GetxController {
     }
   }
 
-  // ========== MARK CHANGES ==========
   void markChanges() {
     hasChanges.value = true;
   }
 
+  // ========== ✅ FIXED: Dynamic max marks from API ==========
+  int get maxMarks {
+    final data = externalMarksData.value?.data;
+    if (data == null) return 0;
+    // max_marks use karo (ya theory_max_marks agar max_marks null ho)
+    return data.maxMarks ?? data.theoryMaxMarks ?? 0;
+  }
+
   // ========== CHECK FOR INVALID MARKS ==========
   bool get hasInvalidMarks {
-    final max = externalMarksData.value?.data?.maxMarks ?? 0;
+    final max = maxMarks;
     if (max == 0) return false;
     for (var student in studentList) {
       final markStr = student['marks'] as String?;
@@ -478,7 +480,7 @@ class ExternalMarksController extends GetxController {
     return false;
   }
 
-  // ========== HANDLE DROPDOWN CHANGES ==========
+  // ========== DROPDOWN HANDLERS ==========
   void onExamGroupChanged(String newGroupId) {
     selectedExamGroupId.value = newGroupId;
     _clearStudentData();
@@ -526,7 +528,7 @@ class ExternalMarksController extends GetxController {
 
   void onSubjectChanged(String newSubjectId) {
     selectedSubjectId.value = newSubjectId;
-    _clearStudentData(); // ✅ clear list immediately
+    _clearStudentData();
     final subject = subjects.firstWhere((s) => s.id == newSubjectId);
     if (subject != null) {
       selectedSubjectName.value = subject.name;

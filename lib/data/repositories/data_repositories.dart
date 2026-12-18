@@ -399,7 +399,20 @@ class DataRepository extends DomainRepository {
     );
     return res;
   }
-
+  Future<ResponseModel> checkAppVersionAPI({
+    required bool isLoading,
+    required String platform,
+    required String version,
+    String? token,
+  }) async {
+    var res = await connectHelper.checkAppVersionAPI(
+      isLoading: isLoading,
+      platform: platform,
+      version: version,
+      token: token ?? '',
+    );
+    return res;
+  }
   Future<ResponseModel> getLateArrivalData({required bool isLoading,
     required String token,
     required String branchId,

@@ -1151,8 +1151,7 @@ class ConnectHelper {
         '&class_id=$classId'
         '&section_id=$sectionId'
         '&subject_id=$subjectId'
-        '&mark_type=$markType'
-        '&internal_count=$internalCount';
+        '&mark_type=$markType';
 
     var res = await apiWrapper.makeRequest(
       url,
@@ -1454,6 +1453,40 @@ class ConnectHelper {
         headers);
 
     debugPrint("✅ invoice Dashboard URL: $url");
+    return res;
+  }
+  // ============================================================
+  // 🔴 VERSION CHECK API (GET /api/app/version-check)
+  // ============================================================
+  Future<ResponseModel> checkAppVersionAPI({
+    required bool isLoading,
+    required String platform,
+    required String version,
+    String? token,
+  }) async {
+    var headers = {
+      'Content-type': 'Application/json',
+    };
+
+    String url =
+        '${DataConstants.getProfile}/app/version-check?platform=$platform&version=$version';
+
+    debugPrint("════════════════════════════════════════════════");
+    debugPrint("🚀 VERSION CHECK API CALL");
+    debugPrint("   URL: $url");
+    debugPrint("════════════════════════════════════════════════");
+
+    var res = await apiWrapper.makeRequest(
+      url,
+      Request.get,
+      null,
+      isLoading,
+      headers,
+    );
+
+    debugPrint("📦 VERSION CHECK RAW RESPONSE: ${res.data}");
+    debugPrint("❌ HAS ERROR: ${res.hasError}");
+
     return res;
   }
 

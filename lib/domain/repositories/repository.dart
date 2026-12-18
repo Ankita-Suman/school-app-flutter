@@ -23,6 +23,7 @@ import '../models/payment_order_response.dart';
 import '../models/staff_attendance_response.dart';
 import '../models/student_notice_response.dart';
 import '../models/term_attendance_student_response.dart';
+import '../models/version_check_response.dart';
 
 /// The main repository which will get the data from [DeviceRepository] or the
 /// [DataRepository].
@@ -1348,7 +1349,68 @@ Future<ExaminationGroupResponse?> getExamGroupData({
       return null;
     }
   }
+  Future<VersionCheckResponse?> checkAppVersionAPI({
+    required bool isLoading,
+    required String platform,
+    required String version,
+    String? token,
+  }) async {
+    try {
+      debugPrint("════════════ VERSION CHECK API START ════════════");
+      debugPrint("👉 platform: $platform | version: $version | token: ${token != null && token.isNotEmpty ? '${token.substring(0, 15)}...' : 'EMPTY'}");
 
+      var res = await _dataRepository.checkAppVersionAPI(
+        isLoading: isLoading,
+        platform: platform,
+        version: version,
+        token: token ?? '',
+      );
+
+      debugPrint("📦 RAW res.data     : ${res.data}");
+      debugPrint("📦 res.data.runtimeType : ${res.data.runtimeType}");
+      debugPrint("❌ res.hasError     : ${res.hasError}");
+      debugPrint("🔢 res.errorCode    : ${res.errorCode}");
+
+      if (!res.hasError && res.data != null) {
+        try {
+          if (res.data is Map<String, dynamic>) {
+            debugPrint("✅ Parsing as Map<String, dynamic>");
+            return VersionCheckResponse.fromJson(res.data as Map<String, dynamic>);
+          } else if (res.data is String) {
+            debugPrint("✅ Parsing as String (jsonDecode)");
+            return VersionCheckResponse.fromJson(jsonDecode(res.data));
+          } else {
+            debugPrint("⚠️ Unknown data type: ${res.data.runtimeType}");
+            return null;
+          }
+        } catch (parseError, stackTrace) {
+          debugPrint("❌ JSON PARSE ERROR: $parseError");
+          debugPrint("📍 STACK: $stackTrace");
+          return null;
+        }
+      } else {
+        debugPrint("❌ API ERROR → data: ${res.data} | errorCode: ${res.errorCode}");
+        try {
+          Utility.showInfoDialog(res);
+        } catch (e) {
+          debugPrint("⚠️ Utility.showInfoDialog failed: $e");
+        }
+        return null;
+      }
+    } catch (e, stackTrace) {
+      debugPrint("❌ checkAppVersionAPI EXCEPTION: $e");
+      debugPrint("📍 STACK: $stackTrace");
+      try {
+        await _deviceRepository.checkAppVersionAPI(
+          isLoading: isLoading,
+          platform: platform,
+          version: version,
+          token: token ?? '',
+        );
+      } catch (_) {}
+      return null;
+    }
+  }
   Future<DeleteAccountResponse?> verifyDeleteAccountOtp({
     required bool isLoading,
     required String branchCode,
