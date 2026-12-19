@@ -47,10 +47,16 @@ class ExternalMarksData {
   final ClassInfos classInfo;
   final SectionInfo section;
   final TermInfo term;
+
   final bool hasTheory;
   final bool hasPractical;
+  final bool hasWritten;
+  final bool hasOral;
+
   final int? theoryMaxMarks;
   final int? practicalMaxMarks;
+  final int? writtenMaxMarks;
+  final int? oralMaxMarks;
   final int? maxMarks;
   final int? passMarks;
   final int totalStudents;
@@ -64,8 +70,12 @@ class ExternalMarksData {
     required this.term,
     required this.hasTheory,
     required this.hasPractical,
+    this.hasWritten = false,
+    this.hasOral = false,
     this.theoryMaxMarks,
     this.practicalMaxMarks,
+    this.writtenMaxMarks,
+    this.oralMaxMarks,
     this.maxMarks,
     this.passMarks,
     required this.totalStudents,
@@ -74,15 +84,19 @@ class ExternalMarksData {
 
   factory ExternalMarksData.fromJson(Map<String, dynamic> json) {
     return ExternalMarksData(
-      examType: ExamTypes.fromJson(json['exam_type'] as Map<String, dynamic>),
-      subject: SubjectInfo.fromJson(json['subject'] as Map<String, dynamic>),
-      classInfo: ClassInfos.fromJson(json['class'] as Map<String, dynamic>),
-      section: SectionInfo.fromJson(json['section'] as Map<String, dynamic>),
-      term: TermInfo.fromJson(json['term'] as Map<String, dynamic>),
+      examType: ExamTypes.fromJson(json['exam_type'] as Map<String, dynamic>? ?? {}),
+      subject: SubjectInfo.fromJson(json['subject'] as Map<String, dynamic>? ?? {}),
+      classInfo: ClassInfos.fromJson(json['class'] as Map<String, dynamic>? ?? {}),
+      section: SectionInfo.fromJson(json['section'] as Map<String, dynamic>? ?? {}),
+      term: TermInfo.fromJson(json['term'] as Map<String, dynamic>? ?? {}),
       hasTheory: json['has_theory'] as bool? ?? false,
       hasPractical: json['has_practical'] as bool? ?? false,
+      hasWritten: json['has_written'] as bool? ?? false,
+      hasOral: json['has_oral'] as bool? ?? false,
       theoryMaxMarks: json['theory_max_marks'] as int?,
       practicalMaxMarks: json['practical_max_marks'] as int?,
+      writtenMaxMarks: json['written_max_marks'] as int?,
+      oralMaxMarks: json['oral_max_marks'] as int?,
       maxMarks: json['max_marks'] as int?,
       passMarks: json['pass_marks'] as int?,
       totalStudents: json['total_students'] as int? ?? 0,
@@ -102,8 +116,12 @@ class ExternalMarksData {
       'term': term.toJson(),
       'has_theory': hasTheory,
       'has_practical': hasPractical,
+      'has_written': hasWritten,
+      'has_oral': hasOral,
       'theory_max_marks': theoryMaxMarks,
       'practical_max_marks': practicalMaxMarks,
+      'written_max_marks': writtenMaxMarks,
+      'oral_max_marks': oralMaxMarks,
       'max_marks': maxMarks,
       'pass_marks': passMarks,
       'total_students': totalStudents,
@@ -126,9 +144,7 @@ class ExamTypes {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'group_name': groupName};
-  }
+  Map<String, dynamic> toJson() => {'id': id, 'group_name': groupName};
 }
 
 // ========================== SUBJECT INFO ==========================
@@ -145,9 +161,7 @@ class SubjectInfo {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name};
-  }
+  Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 
 // ========================== CLASS INFO ==========================
@@ -164,9 +178,7 @@ class ClassInfos {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name};
-  }
+  Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 
 // ========================== SECTION INFO ==========================
@@ -183,9 +195,7 @@ class SectionInfo {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name};
-  }
+  Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 
 // ========================== TERM INFO ==========================
@@ -233,6 +243,8 @@ class StudentMark {
   final bool isStudentAbsent;
   final int? theoryObtained;
   final int? practicalObtained;
+  final int? writtenObtained;
+  final int? oralObtained;
 
   StudentMark({
     required this.id,
@@ -245,6 +257,8 @@ class StudentMark {
     required this.isStudentAbsent,
     this.theoryObtained,
     this.practicalObtained,
+    this.writtenObtained,
+    this.oralObtained,
   });
 
   factory StudentMark.fromJson(Map<String, dynamic> json) {
@@ -261,6 +275,8 @@ class StudentMark {
       isStudentAbsent: json['is_student_absent'] as bool? ?? false,
       theoryObtained: json['theory_obtained'] as int?,
       practicalObtained: json['practical_obtained'] as int?,
+      writtenObtained: json['written_obtained'] as int?,
+      oralObtained: json['oral_obtained'] as int?,
     );
   }
 
@@ -276,6 +292,8 @@ class StudentMark {
       'is_student_absent': isStudentAbsent,
       'theory_obtained': theoryObtained,
       'practical_obtained': practicalObtained,
+      'written_obtained': writtenObtained,
+      'oral_obtained': oralObtained,
     };
   }
 }
@@ -292,7 +310,5 @@ class Parent {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'father_name': fatherName};
-  }
+  Map<String, dynamic> toJson() => {'father_name': fatherName};
 }

@@ -33,6 +33,8 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     super.dispose();
   }
 
+  String _controllerKey(String studentId, String colKey) => '${studentId}_$colKey';
+
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -82,7 +84,6 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                       return const Center(child: CircularProgressIndicator());
                     }
 
-                    // ✅ Dynamic max marks from API
                     final int maxMarks = controller.maxMarks;
 
                     return SingleChildScrollView(
@@ -108,26 +109,22 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Select Criteria',
-                                    style: Styles.darkBlcW60015),
+                                Text('Select Criteria', style: Styles.darkBlcW60015),
                                 const SizedBox(height: 12),
                                 Row(
                                   children: [
                                     Expanded(
                                       child: _buildDropdown(
                                         label: 'Exam Group',
-                                        value: controller
-                                            .selectedExamGroupName.value,
+                                        value: controller.selectedExamGroupName.value,
                                         items: controller.examGroups
                                             .map((g) => g.groupName)
                                             .toList(),
                                         onChanged: (val) {
                                           if (val != null) {
                                             final group = controller.examGroups
-                                                .firstWhere((g) =>
-                                            g.groupName == val);
-                                            controller.onExamGroupChanged(
-                                                group.id);
+                                                .firstWhere((g) => g.groupName == val);
+                                            controller.onExamGroupChanged(group.id);
                                           }
                                         },
                                       ),
@@ -136,16 +133,14 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                                     Expanded(
                                       child: _buildDropdown(
                                         label: 'Term',
-                                        value: controller
-                                            .selectedTermName.value,
+                                        value: controller.selectedTermName.value,
                                         items: controller.examTerms
                                             .map((t) => t.term)
                                             .toList(),
                                         onChanged: (val) {
                                           if (val != null) {
                                             final term = controller.examTerms
-                                                .firstWhere((t) =>
-                                            t.term == val);
+                                                .firstWhere((t) => t.term == val);
                                             controller.onTermChanged(term.id);
                                           }
                                         },
@@ -159,19 +154,15 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                                     Expanded(
                                       child: _buildDropdown(
                                         label: 'Class',
-                                        value: controller
-                                            .selectedClassName.value,
+                                        value: controller.selectedClassName.value,
                                         items: controller.termClasses
                                             .map((c) => c.name)
                                             .toList(),
                                         onChanged: (val) {
                                           if (val != null) {
-                                            final classItem = controller
-                                                .termClasses
-                                                .firstWhere((c) =>
-                                            c.name == val);
-                                            controller.onClassChanged(
-                                                classItem.id);
+                                            final classItem = controller.termClasses
+                                                .firstWhere((c) => c.name == val);
+                                            controller.onClassChanged(classItem.id);
                                           }
                                         },
                                       ),
@@ -180,19 +171,15 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                                     Expanded(
                                       child: _buildDropdown(
                                         label: 'Section',
-                                        value: controller
-                                            .selectedSectionName.value,
+                                        value: controller.selectedSectionName.value,
                                         items: controller.termSections
                                             .map((s) => s.name)
                                             .toList(),
                                         onChanged: (val) {
                                           if (val != null) {
-                                            final section = controller
-                                                .termSections
-                                                .firstWhere((s) =>
-                                            s.name == val);
-                                            controller.onSectionChanged(
-                                                section.id);
+                                            final section = controller.termSections
+                                                .firstWhere((s) => s.name == val);
+                                            controller.onSectionChanged(section.id);
                                           }
                                         },
                                       ),
@@ -237,11 +224,12 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                           // ---------- STUDENT LIST ----------
                           Obx(() {
                             if (controller.isLoadingStudents) {
-                              return const Center(
-                                  child: CircularProgressIndicator());
+                              return const Center(child: CircularProgressIndicator());
                             }
 
                             final students = controller.studentList;
+                            final columns = controller.markColumns;
+
                             if (students.isEmpty) {
                               return const Padding(
                                 padding: EdgeInsets.symmetric(vertical: 30),
@@ -255,95 +243,114 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                               );
                             }
 
-                            // Clean up controllers for removed students
-                            final currentIds =
-                            students.map((s) => s['id'] as String).toSet();
-                            final toRemove = _currentStudentIds
-                                .difference(currentIds)
-                                .toList();
+                            // Clean up controllers
+                            final currentIds = students
+                                .map((s) => s['id'] as String)
+                                .toSet();
+                            final toRemove =
+                            _currentStudentIds.difference(currentIds).toList();
                             for (var id in toRemove) {
-                              _markControllers[id]?.dispose();
-                              _markControllers.remove(id);
-                              _focusNodes[id]?.dispose();
-                              _focusNodes.remove(id);
+                              for (var col in columns) {
+                                final key = _controllerKey(id, col.key);
+                                _markControllers[key]?.dispose();
+                                _markControllers.remove(key);
+                                _focusNodes[key]?.dispose();
+                                _focusNodes.remove(key);
+                              }
                             }
                             _currentStudentIds = currentIds;
 
-                            // Ensure controllers for all students
+                            // Ensure controllers
                             for (var student in students) {
                               final id = student['id'] as String;
-                              if (!_markControllers.containsKey(id)) {
-                                final initialMark = student['marks'] ?? '0';
-                                _markControllers[id] =
-                                    TextEditingController(text: initialMark);
-                                _focusNodes[id] = FocusNode();
-                              } else {
-                                final newMark = student['marks'] ?? '0';
-                                final ctrl = _markControllers[id]!;
-                                if (!_focusNodes[id]!.hasFocus &&
-                                    ctrl.text != newMark) {
-                                  ctrl.text = newMark;
+                              for (var col in columns) {
+                                final key = _controllerKey(id, col.key);
+                                if (!_markControllers.containsKey(key)) {
+                                  final initial =
+                                      student[col.key]?.toString() ?? '0';
+                                  _markControllers[key] =
+                                      TextEditingController(text: initial);
+                                  _focusNodes[key] = FocusNode();
+                                } else {
+                                  final newVal =
+                                      student[col.key]?.toString() ?? '0';
+                                  final ctrl = _markControllers[key]!;
+                                  if (!_focusNodes[key]!.hasFocus &&
+                                      ctrl.text != newVal) {
+                                    ctrl.text = newVal;
+                                  }
                                 }
                               }
                             }
 
                             return Column(
-                              children: students.asMap().entries.map((entry) {
-                                final index = entry.key;
-                                final student = entry.value;
-                                final id = student['id'] as String;
-                                final textController = _markControllers[id]!;
-                                final focusNode = _focusNodes[id]!;
+                              children: [
+                                // ---------- TABLE HEADER ----------
+                                if (columns.isNotEmpty) _buildTableHeader(columns),
 
-                                return Container(
-                                  margin: const EdgeInsets.only(bottom: 12),
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                        color: Colors.grey.shade200,
-                                        width: 1),
-                                  ),
-                                  child: _buildStudentRow(
-                                    studentId: id,
-                                    name: student['name'] as String? ?? '',
-                                    reg: student['reg'] as String? ?? '',
-                                    roll: student['roll'] as String? ?? '',
-                                    isAbsent:
-                                    student['isAbsent'] as bool? ?? false,
-                                    textController: textController,
-                                    focusNode: focusNode,
-                                    maxMarks: maxMarks, // ✅ dynamic
-                                    onMarkChanged: (value) {
-                                      controller.studentList[index]['marks'] =
-                                      value.isEmpty ? '0' : value;
-                                      controller.studentList.refresh();
-                                      controller.markChanges();
-                                    },
-                                    onAbsentToggled: () {
-                                      final current = controller
-                                          .studentList[index]['isAbsent']
-                                      as bool? ??
-                                          false;
-                                      controller.studentList[index]
-                                      ['isAbsent'] = !current;
-                                      if (controller.studentList[index]
-                                      ['isAbsent'] as bool) {
-                                        textController.text = '';
-                                      } else {
-                                        textController.text = '0';
-                                      }
-                                      controller.studentList.refresh();
-                                      controller.markChanges();
-                                    },
-                                  ),
-                                );
-                              }).toList(),
+                                // ---------- STUDENT ROWS ----------
+                                ...students.asMap().entries.map((entry) {
+                                  final index = entry.key;
+                                  final student = entry.value;
+                                  final id = student['id'] as String;
+
+                                  return Container(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 10),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(
+                                          color: Colors.grey.shade200, width: 1),
+                                    ),
+                                    child: _buildStudentRow(
+                                      index: index,
+                                      student: student,
+                                      columns: columns,
+                                      controllers: {
+                                        for (var col in columns)
+                                          col.key: _markControllers[
+                                          _controllerKey(id, col.key)]!
+                                      },
+                                      focusNodes: {
+                                        for (var col in columns)
+                                          col.key: _focusNodes[
+                                          _controllerKey(id, col.key)]!
+                                      },
+                                      onMarkChanged: (colKey, value) {
+                                        controller.studentList[index][colKey] =
+                                        value.isEmpty ? '0' : value;
+                                        controller.studentList.refresh();
+                                        controller.markChanges();
+                                      },
+                                      onAbsentToggled: () {
+                                        final current = controller.studentList[index]
+                                        ['isAbsent'] as bool? ??
+                                            false;
+                                        controller.studentList[index]['isAbsent'] =
+                                        !current;
+                                        final isAbsentNow =
+                                        controller.studentList[index]['isAbsent']
+                                        as bool;
+                                        for (var col in columns) {
+                                          final key = _controllerKey(id, col.key);
+                                          _markControllers[key]!.text =
+                                          isAbsentNow ? '' : '0';
+                                          controller.studentList[index][col.key] =
+                                          isAbsentNow ? '0' : '0';
+                                        }
+                                        controller.studentList.refresh();
+                                        controller.markChanges();
+                                      },
+                                    ),
+                                  );
+                                }).toList(),
+
+                                const SizedBox(height: 20),
+                              ],
                             );
                           }),
-
-                          const SizedBox(height: 20),
                         ],
                       ),
                     );
@@ -387,6 +394,80 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ========== TABLE HEADER (Screenshot Style) ==========
+  Widget _buildTableHeader(List<MarkColumn> columns) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          // Top label like SA-I
+          Text(
+            controller.externalExamName,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.blue,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              const Expanded(
+                flex: 3,
+                child: Padding(
+                  padding: EdgeInsets.only(left: 12),
+                  child: Text(
+                    'Student',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              const Expanded(
+                flex: 2,
+                child: Center(
+                  child: Text(
+                    'Absent',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              ...columns.map((col) {
+                return Expanded(
+                  flex: 2,
+                  child: Column(
+                    children: [
+                      Text(
+                        col.label,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                      ),
+                      Text(
+                        '(${col.maxMarks})',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Colors.black54,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ],
           ),
         ],
       ),
@@ -509,130 +590,124 @@ class _ExternalMarksScreenState extends State<ExternalMarksScreen> {
     return menuItems;
   }
 
-  // ========== STUDENT ROW (Dynamic maxMarks) ==========
+  // ========== STUDENT ROW (Dynamic 1 or 2 Fields) ==========
   Widget _buildStudentRow({
-    required String studentId,
-    required String name,
-    required String reg,
-    required String roll,
-    required bool isAbsent,
-    required TextEditingController textController,
-    required FocusNode focusNode,
-    required int maxMarks, // ✅ dynamic
-    required ValueChanged<String> onMarkChanged,
+    required int index,
+    required Map<String, dynamic> student,
+    required List<MarkColumn> columns,
+    required Map<String, TextEditingController> controllers,
+    required Map<String, FocusNode> focusNodes,
+    required void Function(String colKey, String value) onMarkChanged,
     required VoidCallback onAbsentToggled,
   }) {
-    final String markStr = textController.text;
-    bool isInvalid = false;
-    if (markStr.isNotEmpty && maxMarks > 0) {
-      final mark = int.tryParse(markStr);
-      if (mark != null && mark > maxMarks) {
-        isInvalid = true;
-      }
-    }
+    final String name = student['name'] ?? '';
+    final String reg = student['reg'] ?? '';
+    final String roll = student['roll'] ?? '';
+    final bool isAbsent = student['isAbsent'] ?? false;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              flex: 2,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: Styles.darkBlcW70013),
-                  Text('$reg $roll', style: Styles.darkBlueW400),
-                ],
-              ),
-            ),
-            GestureDetector(
-              onTap: onAbsentToggled,
-              child: Row(
-                children: [
-                  Container(
-                    width: 20,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      color: isAbsent ? Colors.blue.shade700 : Colors.white,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
-                        color: isAbsent
-                            ? Colors.blue.shade700
-                            : Colors.grey.shade400,
-                        width: 2,
-                      ),
-                    ),
-                    child: isAbsent
-                        ? const Icon(Icons.check, size: 14, color: Colors.white)
-                        : null,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Absent',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: isAbsent
-                          ? Colors.blue.shade700
-                          : Colors.grey.shade600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Container(
-              width: 55,
-              height: 34,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: isInvalid ? Colors.red : Colors.grey.shade300,
-                  width: isInvalid ? 1.5 : 1,
-                ),
-              ),
-              child: TextField(
-                controller: textController,
-                focusNode: focusNode,
-                keyboardType: TextInputType.number,
-                textAlign: TextAlign.center,
-                style: Styles.skyBlueW60012,
-                enabled: !isAbsent,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(3),
-                ],
-                decoration: InputDecoration(
-                  border: InputBorder.none,
-                  isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                  hintText: '0',
-                  hintStyle:
-                  TextStyle(color: Colors.grey.shade400, fontSize: 12),
-                ),
-                onChanged: onMarkChanged,
-              ),
-            ),
-          ],
+        // Student Name + Reg/Roll
+        Expanded(
+          flex: 3,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(name, style: Styles.darkBlcW70013),
+              Text('$reg $roll', style: Styles.darkBlueW400),
+            ],
+          ),
         ),
-        if (isInvalid)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Text(
-                'Max marks is $maxMarks',
-                style: const TextStyle(
-                  fontSize: 10,
-                  color: Colors.red,
-                  fontWeight: FontWeight.w500,
+
+        // Absent Checkbox
+        Expanded(
+          flex: 2,
+          child: GestureDetector(
+            onTap: onAbsentToggled,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: isAbsent ? Colors.blue.shade700 : Colors.white,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: isAbsent ? Colors.blue.shade700 : Colors.grey.shade400,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: isAbsent
+                      ? const Icon(Icons.check, size: 12, color: Colors.white)
+                      : null,
                 ),
-              ),
+                const SizedBox(width: 4),
+                Text(
+                  'Absent',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: isAbsent ? Colors.blue.shade700 : Colors.grey.shade600,
+                  ),
+                ),
+              ],
             ),
           ),
+        ),
+
+        // Dynamic Mark Fields (TH, PR, W, O) - Max 2
+        ...columns.map((col) {
+          final textController = controllers[col.key]!;
+          final focusNode = focusNodes[col.key]!;
+          final markStr = textController.text;
+          bool isInvalid = false;
+          if (!isAbsent && markStr.isNotEmpty && col.maxMarks > 0) {
+            final mark = int.tryParse(markStr);
+            if (mark != null && mark > col.maxMarks) {
+              isInvalid = true;
+            }
+          }
+
+          return Expanded(
+            flex: 2,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 6),
+              child: Container(
+                height: 36,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: isInvalid ? Colors.red : Colors.grey.shade300,
+                    width: isInvalid ? 1.5 : 1,
+                  ),
+                ),
+                child: TextField(
+                  controller: textController,
+                  focusNode: focusNode,
+                  keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
+                  style: Styles.skyBlueW60012,
+                  enabled: !isAbsent,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(3),
+                  ],
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    hintText: '0',
+                    hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 12),
+                  ),
+                  onChanged: (val) => onMarkChanged(col.key, val),
+                ),
+              ),
+            ),
+          );
+        }),
       ],
     );
   }

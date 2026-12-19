@@ -19,12 +19,12 @@ if (localPropertiesFile.exists()) {
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
-    flutterVersionCode = '2'
+    flutterVersionCode = '3'
 }
 
 def flutterVersionName = localProperties.getProperty('flutter.versionName')
 if (flutterVersionName == null) {
-    flutterVersionName = '1.1'
+    flutterVersionName = '1.2'
 }
 
 android {
@@ -50,8 +50,8 @@ android {
         minSdkVersion 24
         multiDexEnabled true
         targetSdkVersion 36          // 🔴 36 से 34 किया (stability के लिए)
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.2"
 
         // 🔴 ABI filters जोड़े गए (32-bit + 64-bit दोनों support)
         ndk {

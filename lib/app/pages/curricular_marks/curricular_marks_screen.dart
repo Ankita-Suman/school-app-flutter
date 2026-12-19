@@ -100,14 +100,14 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                     final fieldCount = controller.internalCount.value;
                     final labels = controller.internalLabels;
                     final singleMaxMark =
-                        _getSingleMaxMark(controller.maxMarks);
+                    _getSingleMaxMark(controller.maxMarks);
 
                     // Sync controllers with current students
                     final currentIds =
-                        students.map((s) => s['id'] as String).toSet();
+                    students.map((s) => s['id'] as String).toSet();
                     if (_currentStudentIds != currentIds) {
                       final toRemove =
-                          _currentStudentIds.difference(currentIds);
+                      _currentStudentIds.difference(currentIds);
                       for (var id in toRemove) {
                         if (_markControllers.containsKey(id)) {
                           for (var c in _markControllers[id]!) c.dispose();
@@ -122,7 +122,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                         if (!_markControllers.containsKey(id)) {
                           final initialMarks =
                               students.firstWhere((s) => s['id'] == id)['marks']
-                                      as List<String>? ??
+                              as List<String>? ??
                                   List<String>.filled(fieldCount, '0');
                           _markControllers[id] = initialMarks.map((m) {
                             final isZero = m == '0';
@@ -134,17 +134,17 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                           final controllers = _markControllers[id]!;
                           final currentMarks =
                               students.firstWhere((s) => s['id'] == id)['marks']
-                                      as List<String>? ??
+                              as List<String>? ??
                                   List<String>.filled(fieldCount, '0');
                           for (int i = 0;
-                              i < controllers.length && i < currentMarks.length;
-                              i++) {
+                          i < controllers.length && i < currentMarks.length;
+                          i++) {
                             final node = _focusNodes[id]![i];
                             if (!node.hasFocus &&
                                 controllers[i].text != currentMarks[i]) {
                               final isZero = currentMarks[i] == '0';
                               controllers[i].text =
-                                  isZero ? '' : currentMarks[i];
+                              isZero ? '' : currentMarks[i];
                             }
                           }
                         }
@@ -157,7 +157,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // ===== Select Criteria card (subject removed) =====
+                          // ===== Select Criteria card =====
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
@@ -189,7 +189,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                             .map((g) => g.groupName)
                                             .toList(),
                                         isLoading:
-                                            controller.isLoadingGroups.value,
+                                        controller.isLoadingGroups.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final group = controller.examGroups
@@ -206,12 +206,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                       child: _buildDropdownWithLoading(
                                         label: 'Term',
                                         value:
-                                            controller.selectedTermName.value,
+                                        controller.selectedTermName.value,
                                         items: controller.examTerms
                                             .map((t) => t.term)
                                             .toList(),
                                         isLoading:
-                                            controller.isLoadingTerms.value,
+                                        controller.isLoadingTerms.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final term = controller.examTerms
@@ -231,12 +231,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                       child: _buildDropdownWithLoading(
                                         label: 'Class',
                                         value:
-                                            controller.selectedClassName.value,
+                                        controller.selectedClassName.value,
                                         items: controller.termClasses
                                             .map((c) => c.name)
                                             .toList(),
                                         isLoading:
-                                            controller.isLoadingClasses.value,
+                                        controller.isLoadingClasses.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final classItem = controller
@@ -259,7 +259,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                                             .map((s) => s.name)
                                             .toList(),
                                         isLoading:
-                                            controller.isLoadingSections.value,
+                                        controller.isLoadingSections.value,
                                         onChanged: (val) {
                                           if (val != null) {
                                             final section = controller
@@ -299,25 +299,24 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                               ),
                             )
                           else ...[
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('Enter Marks',
-                                    style: Styles.darkBlcW60015),
-                                // ✅ Single max mark display
-                                Text(
-                                  'Max Marks: $singleMaxMark',
-                                  style: Styles.darkBlackW60012,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            if (fieldCount == 1)
-                              _buildSingleFieldStudents(students, singleMaxMark)
-                            else
-                              _buildMultiFieldStudents(
-                                  students, labels, singleMaxMark),
-                          ],
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text('Enter Marks',
+                                      style: Styles.darkBlcW60015),
+                                  Text(
+                                    'Max Marks: $singleMaxMark',
+                                    style: Styles.darkBlackW60012,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              if (fieldCount == 1)
+                                _buildSingleFieldStudents(students, singleMaxMark)
+                              else
+                                _buildMultiFieldStudents(
+                                    students, labels, singleMaxMark),
+                            ],
 
                           const SizedBox(height: 20),
                         ],
@@ -352,8 +351,8 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                         final marksList =
                             student['marks'] as List<String>? ?? [];
                         for (int i = 0;
-                            i < marksList.length && i < fieldCount;
-                            i++) {
+                        i < marksList.length && i < fieldCount;
+                        i++) {
                           final markStr = marksList[i];
                           if (markStr.isNotEmpty) {
                             final mark = int.tryParse(markStr);
@@ -380,8 +379,8 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                         child: GradientButton(
                           onPressed: canSave
                               ? () {
-                                  controller.saveCoCurricularMarks();
-                                }
+                            controller.saveCoCurricularMarks();
+                          }
                               : () {},
                           text: controller.isSaving.value
                               ? 'Saving...'
@@ -414,12 +413,70 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
         const SizedBox(height: 4),
         isLoading
             ? Container(
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: Colors.grey.shade400, width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.15),
+                spreadRadius: 0,
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: const Center(
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ),
+        )
+            : Builder(
+          builder: (btnContext) {
+            return GestureDetector(
+              onTap: () {
+                if (items.isEmpty) return;
+                final RenderBox renderBox =
+                btnContext.findRenderObject() as RenderBox;
+                final Offset offset =
+                renderBox.localToGlobal(Offset.zero);
+                final Size size = renderBox.size;
+                showMenu<String>(
+                  context: btnContext,
+                  color: Colors.white,
+                  surfaceTintColor: Colors.transparent,
+                  position: RelativeRect.fromLTRB(
+                    offset.dx,
+                    offset.dy + size.height,
+                    offset.dx + size.width,
+                    offset.dy + size.height + 100,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  elevation: 4,
+                  constraints: BoxConstraints(
+                    minWidth: size.width,
+                    maxWidth: size.width,
+                  ),
+                  items: _buildGenericMenuItems(items),
+                ).then((newValue) {
+                  if (newValue != null) onChanged(newValue);
+                });
+              },
+              child: Container(
                 height: 40,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Colors.grey.shade400, width: 1),
+                  border:
+                  Border.all(color: Colors.grey.shade400, width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.grey.withOpacity(0.15),
@@ -429,85 +486,27 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                     ),
                   ],
                 ),
-                child: const Center(
-                  child: SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                ),
-              )
-            : Builder(
-                builder: (btnContext) {
-                  return GestureDetector(
-                    onTap: () {
-                      if (items.isEmpty) return;
-                      final RenderBox renderBox =
-                          btnContext.findRenderObject() as RenderBox;
-                      final Offset offset =
-                          renderBox.localToGlobal(Offset.zero);
-                      final Size size = renderBox.size;
-                      showMenu<String>(
-                        context: btnContext,
-                        color: Colors.white,
-                        surfaceTintColor: Colors.transparent,
-                        position: RelativeRect.fromLTRB(
-                          offset.dx,
-                          offset.dy + size.height,
-                          offset.dx + size.width,
-                          offset.dy + size.height + 100,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        elevation: 4,
-                        constraints: BoxConstraints(
-                          minWidth: size.width,
-                          maxWidth: size.width,
-                        ),
-                        items: _buildGenericMenuItems(items),
-                      ).then((newValue) {
-                        if (newValue != null) onChanged(newValue);
-                      });
-                    },
-                    child: Container(
-                      height: 40,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(6),
-                        border:
-                            Border.all(color: Colors.grey.shade400, width: 1),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.15),
-                            spreadRadius: 0,
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              value.isNotEmpty ? value : '--',
-                              style: value.isNotEmpty
-                                  ? Styles.darkBlcW600.copyWith(fontSize: 12)
-                                  : const TextStyle(
-                                      fontSize: 12, color: Colors.grey),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const Icon(Icons.keyboard_arrow_down,
-                              size: 16, color: Colors.grey),
-                        ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        value.isNotEmpty ? value : '--',
+                        style: value.isNotEmpty
+                            ? Styles.darkBlcW600.copyWith(fontSize: 12)
+                            : const TextStyle(
+                            fontSize: 12, color: Colors.grey),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                  );
-                },
+                    const Icon(Icons.keyboard_arrow_down,
+                        size: 16, color: Colors.grey),
+                  ],
+                ),
               ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -599,7 +598,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                       ),
                       child: (student['isAbsent'] as bool? ?? false)
                           ? const Icon(Icons.check,
-                              size: 14, color: Colors.white)
+                          size: 14, color: Colors.white)
                           : null,
                     ),
                     const SizedBox(width: 6),
@@ -622,9 +621,10 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                 focusNode: focusNode,
                 maxMark: max,
                 isAbsent: student['isAbsent'] as bool? ?? false,
+                isLightTheme: true, // Light card ke liye dark border/text
                 onChanged: (value) {
                   controller.studentList[index]
-                      ['marks'] = [value.isEmpty ? '0' : value];
+                  ['marks'] = [value.isEmpty ? '0' : value];
                   controller.markChanges();
                 },
               ),
@@ -635,12 +635,12 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
     );
   }
 
-  // ===== MULTI-FIELD LAYOUT =====
+  // ===== MULTI-FIELD LAYOUT (LIGHT BG + BLACK TEXT) =====
   Widget _buildMultiFieldStudents(
-    List<Map<String, dynamic>> students,
-    List<String> labels,
-    int max, // ✅ single max
-  ) {
+      List<Map<String, dynamic>> students,
+      List<String> labels,
+      int max,
+      ) {
     return Column(
       children: students.map((student) {
         final id = student['id'] as String;
@@ -654,8 +654,9 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
         return Container(
           margin: const EdgeInsets.only(top: 12, bottom: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFFE4DFF5),
+            color: const Color(0xFFF5F6FA), // Light card background
             borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.grey.shade200),
           ),
           child: Column(
             children: [
@@ -668,7 +669,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                       width: 36,
                       height: 36,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF6E6E8A),
+                        color: Color(0xFFE0E4F0),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -677,7 +678,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: Colors.black87, // Black text
                           ),
                         ),
                       ),
@@ -692,7 +693,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Colors.black87,
+                              color: Colors.black, // Black text
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -702,7 +703,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w400,
-                              color: Colors.black54,
+                              color: Colors.black54, // Dark grey
                             ),
                           ),
                         ],
@@ -725,19 +726,19 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                             height: 18,
                             decoration: BoxDecoration(
                               color: isAbsent
-                                  ? const Color(0xFF6E6E8A)
+                                  ? Colors.blue.shade700
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(4),
                               border: Border.all(
                                 color: isAbsent
-                                    ? const Color(0xFF6E6E8A)
+                                    ? Colors.blue.shade700
                                     : Colors.grey.shade400,
                                 width: 2,
                               ),
                             ),
                             child: isAbsent
                                 ? const Icon(Icons.check,
-                                    size: 12, color: Colors.white)
+                                size: 12, color: Colors.white)
                                 : null,
                           ),
                           const SizedBox(width: 4),
@@ -747,7 +748,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
                               color: isAbsent
-                                  ? const Color(0xFF6E6E8A)
+                                  ? Colors.blue.shade700
                                   : Colors.grey.shade600,
                             ),
                           ),
@@ -758,15 +759,16 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                 ),
               ),
 
-              // ===== INNER: Dark container with label + input rows =====
+              // ===== INNER: Light container with label + input rows =====
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                 padding:
-                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6E6E8A),
+                  color: Colors.white, // White inner box
                   borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.grey.shade200),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -784,7 +786,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: Colors.black, // Black text
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -795,13 +797,13 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
                             controller: controllers[i],
                             focusNode: focusNodes[i],
                             maxMark: max,
-                            // ✅ single max
                             isAbsent: isAbsent,
                             width: 70,
                             height: 34,
+                            isLightTheme: true, // Light background => dark text/border
                             onChanged: (value) {
                               final marksList = controller.studentList[index]
-                                  ['marks'] as List<String>;
+                              ['marks'] as List<String>;
                               marksList[i] = value.isEmpty ? '0' : value;
                               controller.markChanges();
                             },
@@ -820,7 +822,7 @@ class _CurricularMarksScreenState extends State<CurricularMarksScreen> {
   }
 }
 
-// ===== _InvalidMarkField (unchanged) =====
+// ===== _InvalidMarkField (Supports Light & Dark Theme) =====
 class _InvalidMarkField extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -828,6 +830,7 @@ class _InvalidMarkField extends StatelessWidget {
   final bool isAbsent;
   final double? width;
   final double? height;
+  final bool isLightTheme;
   final ValueChanged<String> onChanged;
 
   const _InvalidMarkField({
@@ -838,11 +841,20 @@ class _InvalidMarkField extends StatelessWidget {
     required this.isAbsent,
     this.width,
     this.height,
+    this.isLightTheme = false,
     required this.onChanged,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final borderColor = isLightTheme ? Colors.grey.shade400 : Colors.white;
+    final focusedBorderColor =
+    isLightTheme ? Colors.blue : Colors.white;
+    final textColor = isLightTheme ? Colors.black : Colors.white;
+    final hintColor = isLightTheme ? Colors.grey.shade500 : Colors.white54;
+    final disabledBorderColor =
+    isLightTheme ? Colors.grey.shade300 : Colors.white54;
+
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, child) {
@@ -863,10 +875,10 @@ class _InvalidMarkField extends StatelessWidget {
             focusNode: focusNode,
             keyboardType: TextInputType.number,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: textColor,
             ),
             enabled: !isAbsent,
             inputFormatters: [
@@ -876,36 +888,36 @@ class _InvalidMarkField extends StatelessWidget {
             decoration: InputDecoration(
               filled: false,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide(
-                  color: isInvalid ? Colors.red : Colors.white,
+                  color: isInvalid ? Colors.red : borderColor,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide(
-                  color: isInvalid ? Colors.red : Colors.white,
+                  color: isInvalid ? Colors.red : borderColor,
                   width: 1.2,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide(
-                  color: isInvalid ? Colors.red : Colors.white,
+                  color: isInvalid ? Colors.red : focusedBorderColor,
                   width: 1.8,
                 ),
               ),
               disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide(
-                  color: isInvalid ? Colors.red : Colors.white54,
+                  color: isInvalid ? Colors.red : disabledBorderColor,
                 ),
               ),
               contentPadding:
-                  const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+              const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
               isDense: true,
               hintText: '0',
-              hintStyle: const TextStyle(color: Colors.white54, fontSize: 11),
+              hintStyle: TextStyle(color: hintColor, fontSize: 11),
             ),
             onChanged: (value) {
               onChanged(value);

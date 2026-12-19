@@ -12,6 +12,20 @@ import '../../../domain/models/term_section_response.dart';
 import '../../../domain/models/subject_response.dart';
 import 'external_marks_presenter.dart';
 
+class MarkColumn {
+  final String key;      // internal key: theory / practical / written / oral
+  final String label;    // TH / PR / W / O
+  final int maxMarks;
+  final String apiField; // json field name for saving
+
+  MarkColumn({
+    required this.key,
+    required this.label,
+    required this.maxMarks,
+    required this.apiField,
+  });
+}
+
 class ExternalMarksController extends GetxController {
   final ExternalMarksPresenter presenter;
 
@@ -48,6 +62,9 @@ class ExternalMarksController extends GetxController {
   var selectedSubjectId = ''.obs;
   var selectedSubjectName = ''.obs;
 
+  // ========== DYNAMIC COLUMNS (1 or 2 only) ==========
+  var markColumns = <MarkColumn>[].obs;
+
   // ========== STUDENTS ==========
   var studentList = <Map<String, dynamic>>[].obs;
   final _isLoadingStudents = false.obs;
@@ -69,6 +86,7 @@ class ExternalMarksController extends GetxController {
 
   void _clearStudentData() {
     studentList.clear();
+    markColumns.clear();
     externalMarksData.value = null;
     hasChanges.value = false;
   }
@@ -82,13 +100,10 @@ class ExternalMarksController extends GetxController {
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
       if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+        Get.snackbar('Error', 'Authentication failed. Please login again.',
+            snackPosition: SnackPosition.TOP,
+            backgroundColor: Colors.red,
+            colorText: Colors.white);
         return;
       }
 
@@ -120,16 +135,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.getExamTermData(
         isLoading: false,
@@ -159,16 +165,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.getTermClassData(
         isLoading: false,
@@ -198,16 +195,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.getTermSectionData(
         isLoading: false,
@@ -245,16 +233,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.getSubjectData(
         isLoading: false,
@@ -273,14 +252,14 @@ class ExternalMarksController extends GetxController {
         } else {
           selectedSubjectId.value = '';
           selectedSubjectName.value = '';
-          studentList.clear();
+          _clearStudentData();
         }
       } else {
         subjects.clear();
         subjectData.value = null;
         selectedSubjectId.value = '';
         selectedSubjectName.value = '';
-        studentList.clear();
+        _clearStudentData();
       }
     } catch (e) {
       debugPrint("❌ Error in getSubjectData: $e");
@@ -288,10 +267,72 @@ class ExternalMarksController extends GetxController {
       subjectData.value = null;
       selectedSubjectId.value = '';
       selectedSubjectName.value = '';
-      studentList.clear();
+      _clearStudentData();
     } finally {
       isLoading.value = false;
     }
+  }
+
+  // ========== BUILD DYNAMIC COLUMNS (MAX 2) ==========
+  void _buildMarkColumns(ExternalMarksData data) {
+    final cols = <MarkColumn>[];
+
+    // 1) Theory -> TH
+    if (data.hasTheory) {
+      cols.add(MarkColumn(
+        key: 'theory',
+        label: 'TH',
+        maxMarks: data.theoryMaxMarks ?? 0,
+        apiField: 'theory_obtained',
+      ));
+    }
+
+    // 2) Practical -> PR
+    if (data.hasPractical) {
+      cols.add(MarkColumn(
+        key: 'practical',
+        label: 'PR',
+        maxMarks: data.practicalMaxMarks ?? 0,
+        apiField: 'practical_obtained',
+      ));
+    }
+
+    // 3) Written -> W
+    if (data.hasWritten) {
+      cols.add(MarkColumn(
+        key: 'written',
+        label: 'W',
+        maxMarks: data.writtenMaxMarks ?? 0,
+        apiField: 'written_obtained',
+      ));
+    }
+
+    // 4) Oral -> O
+    if (data.hasOral) {
+      cols.add(MarkColumn(
+        key: 'oral',
+        label: 'O',
+        maxMarks: data.oralMaxMarks ?? 0,
+        apiField: 'oral_obtained',
+      ));
+    }
+
+    // Fallback: agar koi bhi flag true na ho par maxMarks > 0 ho
+    if (cols.isEmpty && (data.maxMarks ?? 0) > 0) {
+      cols.add(MarkColumn(
+        key: 'theory',
+        label: 'TH',
+        maxMarks: data.maxMarks!,
+        apiField: 'theory_obtained',
+      ));
+    }
+
+    // Max 2 columns only
+    if (cols.length > 2) {
+      cols.removeRange(2, cols.length);
+    }
+
+    markColumns.assignAll(cols);
   }
 
   // ========== GET EXTERNAL MARKS ==========
@@ -302,7 +343,7 @@ class ExternalMarksController extends GetxController {
           selectedClassId.isEmpty ||
           selectedSectionId.isEmpty ||
           selectedSubjectId.isEmpty) {
-        studentList.clear();
+        _clearStudentData();
         return;
       }
 
@@ -314,16 +355,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.getExternalMarks(
         isLoading: false,
@@ -345,30 +377,51 @@ class ExternalMarksController extends GetxController {
 
       if (res != null && res.status == true && res.data != null) {
         externalMarksData.value = res;
-        final students = res.data!.students;
+        final data = res.data!;
+        _buildMarkColumns(data);
+
+        final students = data.students;
         if (students.isEmpty) {
           studentList.clear();
         } else {
           studentList.assignAll(students.map((student) {
-            return {
+            final map = <String, dynamic>{
               'id': student.id,
               'name': student.fullName,
               'reg': student.registrationNumber,
               'roll': student.rollNumber,
-              'marks': (student.theoryObtained ?? 0).toString(),
               'isAbsent': student.isStudentAbsent,
             };
+
+            for (final col in markColumns) {
+              int? val;
+              switch (col.key) {
+                case 'theory':
+                  val = student.theoryObtained;
+                  break;
+                case 'practical':
+                  val = student.practicalObtained;
+                  break;
+                case 'written':
+                  val = student.writtenObtained;
+                  break;
+                case 'oral':
+                  val = student.oralObtained;
+                  break;
+              }
+              map[col.key] = (val ?? 0).toString();
+            }
+
+            return map;
           }).toList());
         }
         hasChanges.value = false;
       } else {
-        studentList.clear();
-        externalMarksData.value = null;
+        _clearStudentData();
       }
     } catch (e) {
       debugPrint("❌ Error in getExternalMarks: $e");
-      studentList.clear();
-      externalMarksData.value = null;
+      _clearStudentData();
     } finally {
       _isLoadingStudents.value = false;
     }
@@ -386,11 +439,16 @@ class ExternalMarksController extends GetxController {
       }
 
       final marks = studentList.map((student) {
-        return {
+        final map = <String, dynamic>{
           'student_id': student['id'],
-          'is_student_absent': student['isAbsent'] as bool,
-          'theory_obtained': int.tryParse(student['marks'] as String) ?? 0,
+          'is_student_absent': student['isAbsent'] as bool? ?? false,
         };
+
+        for (final col in markColumns) {
+          final val = int.tryParse(student[col.key]?.toString() ?? '') ?? 0;
+          map[col.apiField] = val;
+        }
+        return map;
       }).toList();
 
       final payload = {
@@ -400,7 +458,7 @@ class ExternalMarksController extends GetxController {
         'section_id': selectedSectionId.value,
         'subject_id': selectedSubjectId.value,
         'mark_type': 'EXTERNAL',
-        'has_practical': false,
+        'has_practical': markColumns.any((c) => c.key == 'practical'),
         'marks': marks,
       };
 
@@ -409,16 +467,7 @@ class ExternalMarksController extends GetxController {
       var token = await deviceRepo.getSecuredValue(DeviceConstants.token);
       var branchId = await deviceRepo.getSecuredValue(DeviceConstants.branchId);
 
-      if (token.isEmpty || branchId.isEmpty) {
-        Get.snackbar(
-          'Error',
-          'Authentication failed. Please login again.',
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
+      if (token.isEmpty || branchId.isEmpty) return;
 
       var res = await presenter.saveExternalMarks(
         isLoading: false,
@@ -456,24 +505,27 @@ class ExternalMarksController extends GetxController {
     hasChanges.value = true;
   }
 
-  // ========== ✅ FIXED: Dynamic max marks from API ==========
+  // ========== MAX MARKS HEADER ==========
   int get maxMarks {
     final data = externalMarksData.value?.data;
     if (data == null) return 0;
-    // max_marks use karo (ya theory_max_marks agar max_marks null ho)
-    return data.maxMarks ?? data.theoryMaxMarks ?? 0;
+    return data.maxMarks ??
+        ((data.theoryMaxMarks ?? 0) + (data.practicalMaxMarks ?? 0));
   }
 
-  // ========== CHECK FOR INVALID MARKS ==========
+  // ========== VALIDATION ==========
   bool get hasInvalidMarks {
-    final max = maxMarks;
-    if (max == 0) return false;
-    for (var student in studentList) {
-      final markStr = student['marks'] as String?;
-      if (markStr != null && markStr.isNotEmpty) {
-        final mark = int.tryParse(markStr);
-        if (mark != null && mark > max) {
-          return true;
+    for (final col in markColumns) {
+      final max = col.maxMarks;
+      if (max <= 0) continue;
+      for (var student in studentList) {
+        if (student['isAbsent'] == true) continue;
+        final markStr = student[col.key]?.toString();
+        if (markStr != null && markStr.isNotEmpty) {
+          final mark = int.tryParse(markStr);
+          if (mark != null && mark > max) {
+            return true;
+          }
         }
       }
     }
@@ -484,7 +536,7 @@ class ExternalMarksController extends GetxController {
   void onExamGroupChanged(String newGroupId) {
     selectedExamGroupId.value = newGroupId;
     _clearStudentData();
-    final group = examGroupData.value?.data.firstWhere((g) => g.id == newGroupId);
+    final group = examGroupData.value?.data.firstWhereOrNull((g) => g.id == newGroupId);
     if (group != null) {
       selectedExamGroupName.value = group.groupName;
       getExamTermData(examinationGroupId: newGroupId)
@@ -495,7 +547,7 @@ class ExternalMarksController extends GetxController {
   void onTermChanged(String newTermId) {
     selectedTermId.value = newTermId;
     _clearStudentData();
-    final term = examTermData.value?.data.firstWhere((t) => t.id == newTermId);
+    final term = examTermData.value?.data.firstWhereOrNull((t) => t.id == newTermId);
     if (term != null) {
       selectedTermName.value = term.term;
       _checkAndFetchSubjectsAndMarks();
@@ -505,7 +557,7 @@ class ExternalMarksController extends GetxController {
   void onClassChanged(String newClassId) {
     selectedClassId.value = newClassId;
     _clearStudentData();
-    final classItem = termClassData.value?.data.firstWhere((c) => c.id == newClassId);
+    final classItem = termClassData.value?.data.firstWhereOrNull((c) => c.id == newClassId);
     if (classItem != null) {
       selectedClassName.value = classItem.name;
       getTermSectionData(classId: newClassId)
@@ -516,7 +568,7 @@ class ExternalMarksController extends GetxController {
   void onSectionChanged(String newSectionId) {
     selectedSectionId.value = newSectionId;
     _clearStudentData();
-    final section = termSectionData.value?.data.firstWhere((s) => s.id == newSectionId);
+    final section = termSectionData.value?.data.firstWhereOrNull((s) => s.id == newSectionId);
     if (section != null) {
       selectedSectionName.value = section.name;
       getSubjectData(
@@ -529,7 +581,7 @@ class ExternalMarksController extends GetxController {
   void onSubjectChanged(String newSubjectId) {
     selectedSubjectId.value = newSubjectId;
     _clearStudentData();
-    final subject = subjects.firstWhere((s) => s.id == newSubjectId);
+    final subject = subjects.firstWhereOrNull((s) => s.id == newSubjectId);
     if (subject != null) {
       selectedSubjectName.value = subject.name;
       getExternalMarks();
@@ -550,8 +602,7 @@ class ExternalMarksController extends GetxController {
       subjectData.value = null;
       selectedSubjectId.value = '';
       selectedSubjectName.value = '';
-      studentList.clear();
-      externalMarksData.value = null;
+      _clearStudentData();
     }
   }
 
@@ -564,4 +615,10 @@ class ExternalMarksController extends GetxController {
   bool get isLoadingData => isLoading.value;
   bool get isLoadingStudents => _isLoadingStudents.value;
   bool get canSave => hasChanges.value && !isSaving.value && !hasInvalidMarks;
+
+  String get externalExamName {
+    final name = externalMarksData.value?.data?.term.externalCustomName;
+    if (name != null && name.isNotEmpty) return name;
+    return selectedTermName.value.isNotEmpty ? selectedTermName.value : 'EXTERNAL';
+  }
 }
